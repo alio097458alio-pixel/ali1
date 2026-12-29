@@ -643,95 +643,156 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 </style>
 
 
+
 <script>
 (() => {
-  const dictionary = {
-    "Live": "مباشر",
-    "Upcoming": "لم تبدأ",
-    "Finished": "انتهت",
-    "Not Started": "لم تبدأ",
-    "Half Time": "استراحة بين الشوطين",
-    "Full Time": "انتهت المباراة",
-    "Postponed": "تأجلت",
-    "Cancelled": "أُلغيت",
-    "Unknown": "غير معروف",
-    "Today": "اليوم",
-    "Tomorrow": "غداً",
-    "Yesterday": "أمس",
+  const translations = {
+    // الدوريات والبطولات
+    "Egypt Premier League": "الدوري المصري الممتاز",
+    "Iraq Stars League": "دوري نجوم العراق",
+    "Giải bóng đá Hạng nhất Ả Rập Xê Út": "دوري الدرجة الأولى السعودي",
+    "Saudi First Division": "دوري الدرجة الأولى السعودي",
     "Premier League": "الدوري الإنجليزي الممتاز",
     "La Liga": "الدوري الإسباني",
     "Serie A": "الدوري الإيطالي",
     "Bundesliga": "الدوري الألماني",
     "Ligue 1": "الدوري الفرنسي",
     "Champions League": "دوري أبطال أوروبا",
-    "Europa League": "الدوري الأوروبي",
-    "Egyptian Premier League": "الدوري المصري الممتاز",
-    "Egypt": "مصر",
-    "Search": "بحث",
-    "All": "الكل",
-    "Watch": "مشاهدة",
-    "Channels": "القنوات",
-    "No matches found": "لا توجد مباريات",
+
+    // الفرق المصرية
+    "Tala'ea El Gaish": "طلائع الجيش",
+    "Talaea El Gaish": "طلائع الجيش",
+    "Ceramica Cleopatra FC": "سيراميكا كليوباترا",
+    "Ceramica Cleopatra": "سيراميكا كليوباترا",
+    "Al Ahly": "الأهلي",
+    "Zamalek": "الزمالك",
+    "Pyramids FC": "بيراميدز",
+    "Ismaily SC": "الإسماعيلي",
+    "Future FC": "مودرن سبورت",
+
+    // الفرق العراقية
+    "Al Talaba": "الطلبة",
+    "Mosul FC": "الموصل",
+    "Al Shorta": "الشرطة العراقي",
+    "Al Zawraa": "الزوراء",
+    "Al Quwa Al Jawiya": "القوة الجوية",
+
+    // الفرق السعودية
+    "Al Wehda Mecca": "الوحدة السعودي",
+    "Jeddah Sports Club": "نادي جدة",
+    "Al Nassr": "النصر السعودي",
+    "Al Hilal": "الهلال السعودي",
+    "Al Ittihad": "الاتحاد السعودي",
+    "Al Ahli Saudi": "الأهلي السعودي",
+
+    // حالات المباراة
+    "Live": "مباشر",
+    "Not Started": "لم تبدأ",
+    "Upcoming": "لم تبدأ",
+    "Finished": "انتهت",
+    "Full Time": "انتهت المباراة",
+    "Half Time": "استراحة",
+    "Postponed": "تأجلت",
+    "Cancelled": "أُلغيت",
     "Loading": "جاري التحميل",
-    "Error": "حدث خطأ",
-    "Home": "الملعب",
-    "Away": "الضيف",
-    "Goals": "الأهداف",
-    "Red Card": "بطاقة حمراء",
-    "Yellow Card": "بطاقة صفراء"
+    "No matches found": "لا توجد مباريات",
+    "Watch": "مشاهدة",
+    "Search": "بحث",
+    "All": "الكل"
   };
 
-  const normalize = text => text.trim();
+  const dictionary = new Map(
+    Object.entries(translations).map(([key, value]) => [
+      key.toLowerCase().trim(),
+      value
+    ])
+  );
 
-  function translateText(text) {
-    const key = normalize(text);
-    return dictionary[key] || text;
+  function translateNode(node) {
+    if (!node.nodeValue || !node.nodeValue.trim()) return;
+
+    const original = node.nodeValue;
+    const key = original.trim().replace(/\s+/g, " ").toLowerCase();
+    const translated = dictionary.get(key);
+
+    if (translated) {
+      const leading = original.match(/^\s*/)[0];
+      const trailing = original.match(/\s*$/)[0];
+
+      node.nodeValue = leading + translated + trailing;
+    }
   }
 
-  function translatePage() {
+  function scan(root) {
+    if (!root) return;
+
     const walker = document.createTreeWalker(
-      document.body,
+      root,
       NodeFilter.SHOW_TEXT
     );
 
     const nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
 
-    nodes.forEach(node => {
-      const text = node.nodeValue;
-      const translated = translateText(text);
+    nodes.forEach(translateNode);
 
-      if (translated !== text) {
-        node.nodeValue = translated;
-      }
+    if (root.nodeType === 1) {
+      root.querySelectorAll(
+        '[placeholder], [title], [aria-label], img[alt]'
+      ).forEach(el => {
+        ['placeholder', 'title', 'aria-label', 'alt'].forEach(attr => {
+          const value = el.getAttribute(attr);
+          if (!value) return;
+
+          const result = dictionary.get(
+            value.trim().replace(/\s+/g, " ").toLowerCase()
+          );
+
+          if (result) el.setAttribute(attr, result);
+        });
+      });
+    }
+  }
+
+  function start() {
+    scan(document.body);
+
+    const observer = new MutationObserver(records => {
+      records.forEach(record => {
+        if (record.type === "characterData") {
+          translateNode(record.target);
+        }
+
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1 || node.nodeType === 3) {
+            if (node.nodeType === 3) {
+              translateNode(node);
+            } else {
+              scan(node);
+            }
+          }
+        });
+      });
     });
 
-    document.querySelectorAll(
-      'input[placeholder], button[title], img[alt]'
-    ).forEach(el => {
-      ['placeholder', 'title', 'alt'].forEach(attr => {
-        if (el.hasAttribute(attr)) {
-          const value = el.getAttribute(attr);
-          el.setAttribute(attr, translateText(value));
-        }
-      });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true
     });
   }
 
-  translatePage();
-
-  const observer = new MutationObserver(() => {
-    translatePage();
-  });
-
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-    characterData: true
-  });
+  if (document.body) {
+    start();
+  } else {
+    document.addEventListener("DOMContentLoaded", start, {
+      once: true
+    });
+  }
 })();
 </script>
-
 
   
 </head>
