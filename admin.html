@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔐 لوحة تحكم KORA LIVE</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#05080f; --bg-1:#0a0e17; --bg-card:#111a28; --bg-card-2:#16202f;
+  --border:#1e2a3a; --primary:#00e676; --primary-2:#00c853;
+  --primary-glow:rgba(0,230,118,.45); --accent:#4fc3f7; --danger:#ff3d57;
+  --text:#e8eef5; --text-2:#b8c5d6; --text-muted:#7a8ca3;
+  --radius:16px; --shadow-md:0 8px 28px rgba(0,0,0,.45);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Cairo',system-ui,sans-serif;background:var(--bg-0);color:var(--text);
+  min-height:100vh;line-height:1.5;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% 0%, #0e2b3e 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 85% 10%, #1a2440 0%, transparent 55%);
+}
+.admin-shell{max-width:1200px;margin:0 auto;padding:20px}
+/* ... نفس CSS لوحة الأدمن كما في الشكل الأول ... */
+</style>
+</head>
+<body>
+<div class="admin-shell">
+  <div class="admin-head">
+    <div class="admin-title">⚙️ لوحة تحكم KORA LIVE</div>
+    <a href="index.html" class="btn ghost btn-sm" style="text-decoration:none">← رجوع للموقع</a>
+  </div>
+
+  <!-- Login -->
+  <div id="adminLogin">
+    <div class="login-shell">
+      <h2>🔐 تسجيل دخول الأدمن</h2>
+      <div class="form-field">
+        <label>اسم المستخدم</label>
+        <input type="text" id="adminUser" placeholder="admin">
+      </div>
+      <div class="form-field">
+        <label>كلمة المرور</label>
+        <input type="password" id="adminPass" placeholder="••••••">
+      </div>
+      <button class="btn" id="adminLoginBtn" style="width:100%;justify-content:center">دخول</button>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div id="adminPanel" style="display:none">
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admin="maintenance">🛠️ الصيانة</button>
+      <button class="admin-tab" data-admin="servers">📺 السيرفرات</button>
+      <button class="admin-tab" data-admin="matches">⚽ المباريات</button>
+      <button class="admin-tab" data-admin="ads">📢 الإعلانات</button>
+    </div>
+
+    <div class="admin-section active" id="sec-maintenance">
+      <div class="admin-card">
+        <h3>🛠️ وضع الصيانة</h3>
+        <div class="form-field" style="max-width:280px">
+          <label>تفعيل الصيانة</label>
+          <select id="maintenanceToggle">
+            <option value="false">غير مفعّل</option>
+            <option value="true">مفعّل</option>
+          </select>
+        </div>
+        <div class="form-field" style="margin-top:12px">
+          <label>رسالة الصيانة</label>
+          <textarea id="maintenanceMsg"></textarea>
+        </div>
+        <button class="btn" id="saveMaintenanceBtn" style="margin-top:14px">💾 حفظ</button>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-servers">
+      <div class="admin-card">
+        <h3>➕ إضافة سيرفر</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>المباراة</label>
+            <select id="serverMatchSelect"></select>
+          </div>
+          <div class="form-field">
+            <label>اسم السيرفر</label>
+            <input type="text" id="serverName">
+          </div>
+          <div class="form-field">
+            <label>الرابط</label>
+            <input type="text" id="serverUrl">
+          </div>
+          <div class="form-field">
+            <label>النوع</label>
+            <select id="serverType">
+              <option value="direct">direct</option>
+              <option value="referer">referer</option>
+              <option value="drm">drm</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="addServerBtn" style="margin-top:14px">➕ إضافة</button>
+      </div>
+      <div class="admin-card">
+        <h3>📋 السيرفرات</h3>
+        <div class="admin-list" id="serverListAdmin"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-matches">
+      <div class="admin-card">
+        <h3>⚽ المباريات</h3>
+        <div class="admin-list" id="matchListAdmin"></div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="sec-ads">
+      <div class="admin-card">
+        <h3>📢 الإعلان</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>العنوان</label>
+            <input type="text" id="adTitle">
+          </div>
+          <div class="form-field">
+            <label>النص</label>
+            <input type="text" id="adText">
+          </div>
+          <div class="form-field">
+            <label>الصورة</label>
+            <input type="text" id="adImage">
+          </div>
+          <div class="form-field">
+            <label>الرابط</label>
+            <input type="text" id="adLink">
+          </div>
+          <div class="form-field">
+            <label>الحالة</label>
+            <select id="adActive">
+              <option value="false">غير مفعّل</option>
+              <option value="true">مفعّل</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="saveAdBtn" style="margin-top:14px">💾 حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getDatabase, ref, set, get, update, remove, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBB_yZ_q7UAbM1-uaE-XoAy3g-tuyr14wo",
+  authDomain: "ali1-2ac52.firebaseapp.com",
+  databaseURL: "https://ali1-2ac52-default-rtdb.firebaseio.com",
+  projectId: "ali1-2ac52",
+  storageBucket: "ali1-2ac52.appspot.com",
+  messagingSenderId: "868134603145"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = '123456';
+
+const state = {
+  fbMatches: {}, fbServers: {}, fbSettings: {}, allMatches: []
+};
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(s){
+  if(s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* Login */
+$('adminLoginBtn').addEventListener('click', ()=>{
+  if($('adminUser').value.trim()==='admin' && $('adminPass').value==='123456'){
+    localStorage.setItem('kora_admin','1');
+    $('adminLogin').style.display='none';
+    $('adminPanel').style.display='block';
+    initPanel();
+  } else alert('❌ بيانات خاطئة');
+});
+
+/* Tabs */
+document.querySelectorAll('.admin-tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.admin-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+    $('sec-'+t.dataset.admin)?.classList.add('active');
+  });
+});
+
+/* Firebase sync */
+onValue(ref(db,'settings'), s=>{
+  state.fbSettings = s.val() || {};
+  loadMaintenanceUI(); loadAdUI();
+});
+onValue(ref(db,'servers'), s=>{
+  state.fbServers = s.val() || {};
+  refreshAdminServerList();
+});
+onValue(ref(db,'matches'), s=>{
+  state.fbMatches = s.val() || {};
+  buildMatchesList();
+});
+
+function loadMaintenanceUI(){
+  $('maintenanceToggle').value = state.fbSettings.maintenance ? 'true':'false';
+  $('maintenanceMsg').value = state.fbSettings.maintenanceMsg || '';
+}
+function loadAdUI(){
+  const ad = state.fbSettings.ad || {};
+  $('adTitle').value = ad.title||''; $('adText').value = ad.text||'';
+  $('adImage').value = ad.image||''; $('adLink').value = ad.link||'';
+  $('adActive').value = ad.active?'true':'false';
+}
+
+$('saveMaintenanceBtn').addEventListener('click', async()=>{
+  await update(ref(db,'settings'),{
+    maintenance: $('maintenanceToggle').value==='true',
+    maintenanceMsg: $('maintenanceMsg').value
+  });
+  alert('✅ تم الحفظ');
+});
+
+$('saveAdBtn').addEventListener('click', async()=>{
+  await update(ref(db,'settings'),{
+    ad: {
+      title:$('adTitle').value, text:$('adText').value,
+      image:$('adImage').value, link:$('adLink').value,
+      active:$('adActive').value==='true'
+    }
+  });
+  alert('✅ تم الحفظ');
+});
+
+function refreshAdminServerList(){
+  const c = $('serverListAdmin');
+  const all = [];
+  Object.entries(state.fbServers).forEach(([mid,o])=>{
+    Object.entries(o||{}).forEach(([sid,s])=>all.push({mid,sid,...s}));
+  });
+  if(!all.length){ c.innerHTML = '<div style="color:#7a8ca3;padding:12px">لا توجد سيرفرات</div>'; return; }
+  c.innerHTML = all.map(s=>`
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <div class="admin-item-title">${escapeHtml(s.name||'')}</div>
+        <div class="admin-item-sub">${escapeHtml(s.mid)} • ${escapeHtml(s.type||'direct')}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn danger btn-sm" data-del="${s.mid}|${s.sid}">🗑️</button>
+      </div>
+    </div>`).join('');
+  c.querySelectorAll('[data-del]').forEach(b=>{
+    b.addEventListener('click', async()=>{
+      const [mid,sid]=b.dataset.del.split('|');
+      if(confirm('حذف؟')) await remove(ref(db,`servers/${mid}/${sid}`));
+    });
+  });
+}
+
+$('addServerBtn').addEventListener('click', async()=>{
+  const mid=$('serverMatchSelect').value;
+  const name=$('serverName').value.trim();
+  const url=$('serverUrl').value.trim();
+  const type=$('serverType').value;
+  if(!mid||!name||!url) return alert('⚠️ أكمل الحقول');
+  const r = push(ref(db,`servers/${mid}`));
+  await set(r,{name,url,type});
+  $('serverName').value=''; $('serverUrl').value='';
+  alert('✅ تمت الإضافة');
+});
+
+function buildMatchesList(){
+  const sel=$('serverMatchSelect');
+  const all=Object.entries(state.fbMatches).map(([k,m])=>({key:k,...m}));
+  sel.innerHTML = all.map(m=>`<option value="${escapeHtml(m.key)}">${escapeHtml(m.homeName||'')} vs ${escapeHtml(m.awayName||'')}</option>`).join('') || '<option value="">لا توجد</option>';
+
+  const c=$('matchListAdmin');
+  if(!all.length){ c.innerHTML='<div style="color:#7a8ca3;padding:12px">لا توجد مباريات</div>'; return; }
+  c.innerHTML = all.map(m=>`
+    <div class="admin-item">
+      <div class="admin-item-info">
+        <div class="admin-item-title">${escapeHtml(m.homeName||'')} vs ${escapeHtml(m.awayName||'')}</div>
+        <div class="admin-item-sub">${escapeHtml(m.leagueName||'')} • ${escapeHtml(m.status||'')} • ترتيب ${m.order??'—'}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button class="btn ghost btn-sm" data-edit="${escapeHtml(m.key)}">✏️</button>
+        <button class="btn danger btn-sm" data-del-m="${escapeHtml(m.key)}">🗑️</button>
+      </div>
+    </div>`).join('');
+
+  c.querySelectorAll('[data-edit]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      const k=b.dataset.edit;
+      const m=state.fbMatches[k]||{};
+      const homeName=prompt('اسم المضيف:',m.homeName||''); if(homeName===null)return;
+      const awayName=prompt('اسم الضيف:',m.awayName||''); if(awayName===null)return;
+      const homeLogo=prompt('شعار المضيف:',m.homeLogo||'');
+      const awayLogo=prompt('شعار الضيف:',m.awayLogo||'');
+      const order=prompt('الترتيب:',m.order??1);
+      await update(ref(db,`matches/${k}`),{
+        homeName, awayName, homeLogo, awayLogo,
+        order:Number(order)||9999
+      });
+      alert('✅ تم');
+    });
+  });
+  c.querySelectorAll('[data-del-m]').forEach(b=>{
+    b.addEventListener('click',async()=>{
+      if(confirm('حذف المباراة؟')){
+        await remove(ref(db,`matches/${b.dataset.delM}`));
+        await remove(ref(db,`servers/${b.dataset.delM}`));
+      }
+    });
+  });
+}
+
+function initPanel(){
+  loadMaintenanceUI(); loadAdUI();
+}
+
+// Auto login if remembered
+if(localStorage.getItem('kora_admin')==='1'){
+  $('adminLogin').style.display='none';
+  $('adminPanel').style.display='block';
+  initPanel();
+}
+</script>
+</body>
+</html>
