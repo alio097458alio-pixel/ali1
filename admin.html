@@ -5,46 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0e17">
 <title>🔐 لوحة تحكم KORA LIVE</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-
 <style>
 :root{
   --bg-0:#05080f;--bg-1:#0a0e17;--bg-card:#111a28;--bg-card-2:#16202f;
-  --border:#1e2a3a;--border-glow:rgba(0,230,118,.35);
-  --primary:#00e676;--primary-2:#00c853;--primary-glow:rgba(0,230,118,.45);
-  --accent:#4fc3f7;--danger:#ff3d57;--danger-glow:rgba(255,61,87,.4);
-  --warn:#ffb300;--purple:#b388ff;
+  --border:#1e2a3a;--primary:#00e676;--primary-2:#00c853;
+  --primary-glow:rgba(0,230,118,.45);--accent:#4fc3f7;
+  --danger:#ff3d57;--danger-glow:rgba(255,61,87,.4);--warn:#ffb300;--purple:#b388ff;
   --text:#e8eef5;--text-2:#b8c5d6;--text-muted:#7a8ca3;
   --radius:16px;--shadow-md:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 20px 60px rgba(0,0,0,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{
-  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
-  background:var(--bg-0);color:var(--text);min-height:100vh;line-height:1.5;
-  position:relative;overflow-x:hidden;
-}
-body::before{
-  content:'';position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(ellipse 80% 60% at 15% 0%, #0e2b3e 0%, transparent 50%),
-    radial-gradient(ellipse 70% 50% at 85% 10%, #1a2440 0%, transparent 55%),
-    radial-gradient(ellipse 90% 70% at 50% 100%, #0a1f2e 0%, transparent 60%),
-    linear-gradient(180deg, var(--bg-0), var(--bg-1));
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:-1;
-  background-image:
-    linear-gradient(rgba(0,230,118,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,230,118,.025) 1px, transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse 70% 70% at 50% 40%, #000 20%, transparent 80%);
-  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%, #000 20%, transparent 80%);
-  pointer-events:none;
-}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg-0);color:var(--text);min-height:100vh;line-height:1.5;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 60% at 15% 0%,#0e2b3e 0%,transparent 50%),radial-gradient(ellipse 70% 50% at 85% 10%,#1a2440 0%,transparent 55%),radial-gradient(ellipse 90% 70% at 50% 100%,#0a1f2e 0%,transparent 60%),linear-gradient(180deg,var(--bg-0),var(--bg-1))}
+body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(0,230,118,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 80%);pointer-events:none}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:var(--bg-1)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:10px}
@@ -52,284 +29,122 @@ body::after{
 
 /* LOGIN */
 #loginView{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.login-shell{
-  width:100%;max-width:420px;padding:34px 30px;
-  background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));
-  border:1px solid var(--border);border-radius:var(--radius);
-  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
-}
-.login-shell::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--primary),var(--accent),var(--purple));
-}
+.login-shell{width:100%;max-width:420px;padding:34px 30px;background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.login-shell::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent),var(--purple))}
 .login-logo{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.login-ball{
-  width:52px;height:52px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  display:grid;place-items:center;font-size:1.6rem;
-  box-shadow:0 0 28px var(--primary-glow);
-}
-.login-shell h2{
-  text-align:center;font-size:1.35rem;font-weight:900;margin-bottom:26px;
-  background:linear-gradient(90deg,var(--primary),var(--accent));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.login-ball{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 28px var(--primary-glow)}
+.login-shell h2{text-align:center;font-size:1.35rem;font-weight:900;margin-bottom:26px;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .login-shell .form-field{margin-bottom:14px}
 .login-error{color:var(--danger);font-size:.82rem;font-weight:800;text-align:center;margin-top:12px;min-height:20px}
 
 /* PANEL */
 #panelView{display:none;padding:20px 0 60px;min-height:100vh}
 .admin-shell{max-width:1320px;margin:0 auto;padding:0 20px}
-.admin-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border);
-}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--border)}
 .admin-head-title{display:flex;align-items:center;gap:12px}
-.admin-head-title .ball{
-  width:42px;height:42px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
-  display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 20px var(--primary-glow);
-}
-.admin-title{
-  font-size:1.35rem;font-weight:900;
-  background:linear-gradient(90deg,var(--primary),var(--accent));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.admin-head-title .ball{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 20px var(--primary-glow)}
+.admin-title{font-size:1.35rem;font-weight:900;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .admin-subtitle{font-size:.72rem;color:var(--text-muted);font-weight:700;letter-spacing:1px}
 .admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
 
-.admin-tabs{
-  display:flex;gap:6px;flex-wrap:wrap;
-  background:rgba(17,26,40,.7);padding:6px;border-radius:14px;
-  border:1px solid var(--border);margin-bottom:20px;
-}
-.admin-tab{
-  padding:10px 18px;border-radius:10px;border:none;cursor:pointer;
-  background:transparent;color:var(--text-muted);
-  font-family:inherit;font-weight:800;font-size:.85rem;transition:.25s;
-  display:flex;align-items:center;gap:7px;
-}
-.admin-tab.active{
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  color:#04120a;box-shadow:0 6px 20px var(--primary-glow);
-}
+.admin-tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(17,26,40,.7);padding:6px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px}
+.admin-tab{padding:10px 18px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:800;font-size:.85rem;transition:.25s;display:flex;align-items:center;gap:7px}
+.admin-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;box-shadow:0 6px 20px var(--primary-glow)}
 .admin-tab:not(.active):hover{color:var(--text);background:rgba(255,255,255,.06)}
 
 .admin-section{display:none;animation:fadeIn .3s ease}
 .admin-section.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.admin-card{
-  background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));
-  border:1px solid var(--border);border-radius:var(--radius);
-  padding:22px;margin-bottom:18px;box-shadow:var(--shadow-md);
-}
-.admin-card h3{
-  font-size:1.05rem;font-weight:900;margin-bottom:16px;color:var(--text);
-  display:flex;align-items:center;gap:9px;
-}
-.admin-card .hint{
-  font-size:.8rem;color:var(--text-muted);font-weight:700;margin-bottom:12px;line-height:1.7;
-}
+.admin-card{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow-md)}
+.admin-card h3{font-size:1.05rem;font-weight:900;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:9px}
+.admin-card .hint{font-size:.8rem;color:var(--text-muted);font-weight:700;margin-bottom:12px;line-height:1.7}
 
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .form-field{display:flex;flex-direction:column;gap:6px}
 .form-field label{font-size:.78rem;font-weight:800;color:var(--text-2)}
-.form-field input,.form-field textarea,.form-field select{
-  background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;
-  padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;
-  font-weight:700;outline:none;transition:.2s;
-}
-.form-field input:focus,.form-field textarea:focus,.form-field select:focus{
-  border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12);
-}
+.form-field input,.form-field textarea,.form-field select{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;transition:.2s}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
 .form-field textarea{resize:vertical;min-height:80px}
 
-.btn{
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  color:#04120a;border:none;padding:11px 22px;border-radius:11px;
-  font-family:inherit;font-weight:900;font-size:.88rem;cursor:pointer;
-  transition:.25s;display:inline-flex;align-items:center;gap:7px;
-  box-shadow:0 4px 18px var(--primary-glow);text-decoration:none;
-}
+.btn{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border:none;padding:11px 22px;border-radius:11px;font-family:inherit;font-weight:900;font-size:.88rem;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px;box-shadow:0 4px 18px var(--primary-glow);text-decoration:none}
 .btn:hover{transform:scale(1.03);box-shadow:0 8px 26px var(--primary-glow)}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border);box-shadow:none}
 .btn.ghost:hover{border-color:var(--primary);color:var(--primary);transform:none}
 .btn.danger{background:linear-gradient(135deg,var(--danger),#c62828);color:#fff;box-shadow:0 4px 18px var(--danger-glow)}
 .btn.warn{background:linear-gradient(135deg,var(--warn),#ff8f00);color:#04120a}
 .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:9px}
-.btn-xs{padding:5px 10px;font-size:.72rem;border-radius:8px}
 
 .admin-list{display:flex;flex-direction:column;gap:10px}
-.admin-empty{
-  color:var(--text-muted);font-size:.85rem;font-weight:700;
-  padding:16px;text-align:center;border:1px dashed var(--border);border-radius:12px;
-}
+.admin-empty{color:var(--text-muted);font-size:.85rem;font-weight:700;padding:16px;text-align:center;border:1px dashed var(--border);border-radius:12px}
 
-/* Search + Filter Bar */
-.toolbar{
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;
-}
-.toolbar input[type="text"]{
-  flex:1;min-width:200px;background:rgba(0,0,0,.3);
-  border:1px solid var(--border);border-radius:10px;padding:10px 14px;
-  color:var(--text);font-family:inherit;font-size:.85rem;font-weight:700;outline:none;
-}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input[type="text"]{flex:1;min-width:200px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.85rem;font-weight:700;outline:none}
 .toolbar input[type="text"]:focus{border-color:var(--primary)}
-.filter-chip{
-  padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.05);
-  border:1px solid var(--border);color:var(--text-2);font-weight:800;
-  font-size:.78rem;cursor:pointer;transition:.2s;font-family:inherit;
-}
-.filter-chip.active{
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  color:#04120a;border-color:var(--primary);
-}
+.filter-chip{padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-2);font-weight:800;font-size:.78rem;cursor:pointer;transition:.2s;font-family:inherit}
+.filter-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border-color:var(--primary)}
 
-/* Match Admin Card */
-.match-admin{
-  background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;
-  overflow:hidden;transition:.25s;
-}
+/* Match card */
+.match-admin{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.25s}
 .match-admin:hover{border-color:var(--primary)}
 .match-admin.live{border-color:rgba(255,61,87,.4);background:rgba(255,61,87,.03)}
-
-.match-admin-head{
-  padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  cursor:pointer;
-}
-.match-admin-head .status-dot{
-  width:10px;height:10px;border-radius:50%;flex-shrink:0;
-}
-.match-admin-head .status-dot.live{background:#ff3d57;box-shadow:0 0 8px #ff3d57;animation:pulse 1.4s infinite}
-.match-admin-head .status-dot.vs{background:var(--accent);box-shadow:0 0 8px var(--accent)}
-.match-admin-head .status-dot.ended{background:var(--text-muted)}
+.match-admin-head{padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}
+.status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.status-dot.live{background:#ff3d57;box-shadow:0 0 8px #ff3d57;animation:pulse 1.4s infinite}
+.status-dot.vs{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.status-dot.ended{background:var(--text-muted)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-
 .match-admin-title{flex:1;min-width:200px}
 .match-admin-teams{font-weight:900;font-size:.95rem;margin-bottom:3px}
 .match-admin-meta{font-size:.75rem;color:var(--text-muted);font-weight:700}
-
-.match-admin-order{
-  display:flex;align-items:center;gap:5px;
-  background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);
-  border-radius:8px;padding:4px 8px;
-}
+.match-admin-order{display:flex;align-items:center;gap:5px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);border-radius:8px;padding:4px 8px}
 .match-admin-order label{font-size:.68rem;color:var(--primary);font-weight:800}
-.match-admin-order input{
-  width:50px;background:transparent;border:none;color:var(--text);
-  font-weight:900;font-size:.85rem;text-align:center;outline:none;
-  font-family:'Orbitron',sans-serif;
-}
-
-.match-admin-trending{
-  display:flex;align-items:center;gap:5px;
-  background:rgba(255,179,0,.1);border:1px solid rgba(255,179,0,.3);
-  border-radius:8px;padding:4px 8px;
-}
+.match-admin-order input{width:50px;background:transparent;border:none;color:var(--text);font-weight:900;font-size:.85rem;text-align:center;outline:none;font-family:'Orbitron',sans-serif}
+.match-admin-trending{display:flex;align-items:center;gap:5px;background:rgba(255,179,0,.1);border:1px solid rgba(255,179,0,.3);border-radius:8px;padding:4px 8px}
 .match-admin-trending label{font-size:.68rem;color:var(--warn);font-weight:800}
-.match-admin-trending input{
-  width:50px;background:transparent;border:none;color:var(--warn);
-  font-weight:900;font-size:.85rem;text-align:center;outline:none;
-  font-family:'Orbitron',sans-serif;
-}
-
+.match-admin-trending input{width:50px;background:transparent;border:none;color:var(--warn);font-weight:900;font-size:.85rem;text-align:center;outline:none;font-family:'Orbitron',sans-serif}
 .match-admin-actions{display:flex;gap:6px;flex-wrap:wrap}
-
-.match-admin-body{
-  display:none;padding:16px;border-top:1px solid var(--border);
-  background:rgba(0,0,0,.15);
-}
+.match-admin-body{display:none;padding:16px;border-top:1px solid var(--border);background:rgba(0,0,0,.15)}
 .match-admin.expanded .match-admin-body{display:block}
-
-.match-edit-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:10px;margin-bottom:14px;
-}
+.match-edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
 .match-edit-grid .form-field input{font-size:.82rem;padding:8px 11px}
 
-/* Custom header preview */
-.custom-header-preview{
-  margin-top:12px;padding:12px;border-radius:10px;
-  background:rgba(79,195,247,.06);border:1px dashed rgba(79,195,247,.25);
-  display:flex;gap:10px;align-items:center;
-}
-.custom-header-preview img{
-  width:110px;height:70px;object-fit:cover;border-radius:8px;
-  border:1px solid rgba(255,255,255,.1);
-}
-.custom-header-preview .txt{
-  font-weight:800;color:var(--accent);font-size:.85rem;line-height:1.5;
-}
+.custom-header-preview{margin-top:12px;padding:12px;border-radius:10px;background:rgba(79,195,247,.06);border:1px dashed rgba(79,195,247,.25);display:flex;gap:10px;align-items:center}
+.custom-header-preview img{width:110px;height:70px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.1)}
+.custom-header-preview .txt{font-weight:800;color:var(--accent);font-size:.85rem;line-height:1.5}
 .custom-header-preview .empty{color:var(--text-muted);font-size:.75rem;font-weight:700}
 
 .server-admin-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.server-admin-item{
-  background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;
-  padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  transition:.2s;
-}
+.server-admin-item{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;transition:.2s}
 .server-admin-item:hover{border-color:var(--primary)}
-.server-admin-item.hidden-srv{opacity:.55}
-.server-admin-item.featured{
-  border-color:var(--warn);background:rgba(255,179,0,.08);
-}
-.server-admin-item.api-srv{border-left:3px solid var(--accent)}
-
+.server-admin-item.hidden-srv{opacity:.55;background:rgba(255,61,87,.05)}
+.server-admin-item.featured{border-color:var(--warn);background:rgba(255,179,0,.08)}
+.server-admin-item.api-srv{border-right:3px solid var(--accent)}
 .server-admin-info{flex:1;min-width:160px}
 .server-admin-name{font-weight:900;font-size:.85rem;margin-bottom:3px}
 .server-admin-meta{font-size:.7rem;color:var(--text-muted);font-weight:700;word-break:break-all}
-.server-admin-badge{
-  display:inline-block;padding:2px 8px;border-radius:10px;
-  font-size:.65rem;font-weight:900;margin-left:6px;
-}
+.server-admin-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.65rem;font-weight:900;margin-left:6px}
 .server-admin-badge.featured{background:var(--warn);color:#04120a}
-.server-admin-badge.hidden{background:var(--text-muted);color:#000}
+.server-admin-badge.hidden{background:var(--danger);color:#fff}
 .server-admin-badge.fb{background:rgba(179,136,255,.2);color:var(--purple)}
 .server-admin-badge.api{background:rgba(79,195,247,.2);color:var(--accent)}
-
 .server-admin-actions{display:flex;gap:5px;flex-wrap:wrap}
-.icon-btn{
-  background:rgba(255,255,255,.06);border:1px solid var(--border);
-  color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;
-  font-size:.72rem;font-weight:800;font-family:inherit;transition:.2s;
-  display:inline-flex;align-items:center;gap:4px;
-}
+.icon-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.72rem;font-weight:800;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:4px}
 .icon-btn:hover{border-color:var(--primary);color:var(--primary)}
 .icon-btn.active{background:rgba(0,230,118,.15);border-color:var(--primary);color:var(--primary)}
 .icon-btn.featured-active{background:rgba(255,179,0,.2);border-color:var(--warn);color:var(--warn)}
 .icon-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
 
-.stat-row{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:12px;margin-bottom:18px;
-}
-.stat-mini{
-  background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));
-  border:1px solid var(--border);border-radius:12px;padding:14px 16px;
-}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat-mini{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:12px;padding:14px 16px}
 .stat-mini-label{font-size:.7rem;color:var(--text-muted);font-weight:700;margin-bottom:4px}
-.stat-mini-value{
-  font-family:'Orbitron',sans-serif;font-size:1.35rem;font-weight:900;color:var(--primary);
-}
+.stat-mini-value{font-family:'Orbitron',sans-serif;font-size:1.35rem;font-weight:900;color:var(--primary)}
 
-.logo-preview{
-  width:48px;height:48px;border-radius:50%;
-  background:rgba(0,0,0,.3);border:1px solid var(--border);
-  display:grid;place-items:center;overflow:hidden;flex-shrink:0;
-}
+.logo-preview{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.3);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .logo-preview img{width:100%;height:100%;object-fit:contain;padding:6px}
 
-#toastWrap{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-  z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;
-  pointer-events:none;
-}
-.toast{
-  padding:12px 24px;border-radius:12px;font-weight:900;font-size:.88rem;
-  box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:'Cairo',sans-serif;
-  animation:toastIn .3s ease;pointer-events:auto;
-}
+#toastWrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{padding:12px 24px;border-radius:12px;font-weight:900;font-size:.88rem;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:'Cairo',sans-serif;animation:toastIn .3s ease;pointer-events:auto}
 .toast.ok{background:linear-gradient(135deg,#00e676,#00c853);color:#04120a}
 .toast.err{background:linear-gradient(135deg,#ff3d57,#c62828);color:#fff}
 .toast.info{background:linear-gradient(135deg,#4fc3f7,#00b8d4);color:#04120a}
@@ -345,7 +160,6 @@ body::after{
 </style>
 </head>
 <body>
-
 <div id="toastWrap"></div>
 
 <!-- LOGIN -->
@@ -372,7 +186,6 @@ body::after{
 <!-- PANEL -->
 <div id="panelView">
   <div class="admin-shell">
-
     <div class="admin-head">
       <div class="admin-head-title">
         <div class="ball">⚙️</div>
@@ -389,30 +202,12 @@ body::after{
     </div>
 
     <div class="stat-row">
-      <div class="stat-mini">
-        <div class="stat-mini-label">🔴 مباريات مباشرة</div>
-        <div class="stat-mini-value" id="statLive">0</div>
-      </div>
-      <div class="stat-mini">
-        <div class="stat-mini-label">📺 إجمالي السيرفرات</div>
-        <div class="stat-mini-value" id="statServers">0</div>
-      </div>
-      <div class="stat-mini">
-        <div class="stat-mini-label">⚽ المباريات المخزّنة</div>
-        <div class="stat-mini-value" id="statMatches">0</div>
-      </div>
-      <div class="stat-mini">
-        <div class="stat-mini-label">🔥 الأكثر مشاهدة</div>
-        <div class="stat-mini-value" id="statTrending">0</div>
-      </div>
-      <div class="stat-mini">
-        <div class="stat-mini-label">🛠️ الصيانة</div>
-        <div class="stat-mini-value" id="statMaintenance" style="font-size:.95rem">—</div>
-      </div>
-      <div class="stat-mini">
-        <div class="stat-mini-label">📢 الإعلان</div>
-        <div class="stat-mini-value" id="statAd" style="font-size:.95rem">—</div>
-      </div>
+      <div class="stat-mini"><div class="stat-mini-label">🔴 مباريات مباشرة</div><div class="stat-mini-value" id="statLive">0</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">📺 إجمالي السيرفرات</div><div class="stat-mini-value" id="statServers">0</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">⚽ المباريات المخزّنة</div><div class="stat-mini-value" id="statMatches">0</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">🔥 الأكثر مشاهدة</div><div class="stat-mini-value" id="statTrending">0</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">🛠️ الصيانة</div><div class="stat-mini-value" id="statMaintenance" style="font-size:.95rem">—</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">📢 الإعلان</div><div class="stat-mini-value" id="statAd" style="font-size:.95rem">—</div></div>
     </div>
 
     <div class="admin-tabs">
@@ -423,13 +218,11 @@ body::after{
       <button class="admin-tab" data-admin="maintenance">🛠️ الصيانة</button>
     </div>
 
-    <!-- ============ MATCHES ============ -->
+    <!-- MATCHES -->
     <div class="admin-section active" id="sec-matches">
       <div class="admin-card">
         <h3>⚽ المباريات المباشرة + المخزّنة</h3>
-        <p class="hint">
-          اضغط على أي مباراة لتوسيعها. يمكنك تعديل الفرق والشعارات والترتيب والنص/الصورة فوق البث، وإدارة السيرفرات (إظهار/إخفاء/أساسي/ترتيب).
-        </p>
+        <p class="hint">كل سيرفر (حتى من API) يمكن إظهاره أو إخفاؤه. الإخفاء لا يحذف السيرفر — يبقى في Firebase ويمكنك إظهاره لاحقاً.</p>
 
         <div class="toolbar">
           <input type="text" id="matchSearch" placeholder="🔍 ابحث باسم فريق أو دوري...">
@@ -444,6 +237,7 @@ body::after{
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
           <button class="btn ghost btn-sm" id="loadApiLiveBtn">🔴 جلب المباشر من API</button>
           <button class="btn ghost btn-sm" id="loadApiAllBtn">🌍 جلب الكل من API</button>
+          <button class="btn ghost btn-sm" id="syncServersBtn">💾 نسخ سيرفرات API إلى Firebase</button>
           <button class="btn ghost btn-sm" id="collapseAllBtn">📁 طي الكل</button>
         </div>
 
@@ -455,11 +249,11 @@ body::after{
       <div class="admin-card">
         <h3>➕ إضافة مباراة يدوية</h3>
         <div class="form-grid">
-          <div class="form-field"><label>الفريق المضيف *</label><input type="text" id="newHomeName" placeholder="اسم الفريق"></div>
-          <div class="form-field"><label>الفريق الضيف *</label><input type="text" id="newAwayName" placeholder="اسم الفريق"></div>
-          <div class="form-field"><label>شعار المضيف (رابط)</label><input type="text" id="newHomeLogo" placeholder="https://..."></div>
-          <div class="form-field"><label>شعار الضيف (رابط)</label><input type="text" id="newAwayLogo" placeholder="https://..."></div>
-          <div class="form-field"><label>الدوري</label><input type="text" id="newLeagueName" placeholder="اسم الدوري"></div>
+          <div class="form-field"><label>الفريق المضيف *</label><input type="text" id="newHomeName"></div>
+          <div class="form-field"><label>الفريق الضيف *</label><input type="text" id="newAwayName"></div>
+          <div class="form-field"><label>شعار المضيف</label><input type="text" id="newHomeLogo" placeholder="https://..."></div>
+          <div class="form-field"><label>شعار الضيف</label><input type="text" id="newAwayLogo" placeholder="https://..."></div>
+          <div class="form-field"><label>الدوري</label><input type="text" id="newLeagueName"></div>
           <div class="form-field">
             <label>الحالة</label>
             <select id="newStatus">
@@ -470,34 +264,28 @@ body::after{
           </div>
           <div class="form-field"><label>التوقيت (Unix)</label><input type="number" id="newMatchTime" placeholder="فارغ = الآن"></div>
           <div class="form-field"><label>الترتيب</label><input type="number" id="newOrder" value="1" min="1"></div>
-          <div class="form-field"><label>الأكثر مشاهدة (1=أول)</label><input type="number" id="newTrending" placeholder="اتركه فارغاً = لا"></div>
+          <div class="form-field"><label>الأكثر مشاهدة (1=أول)</label><input type="number" id="newTrending"></div>
         </div>
         <button class="btn" id="addManualMatchBtn" style="margin-top:14px">➕ إضافة</button>
       </div>
     </div>
 
-    <!-- ============ TRENDING ============ -->
+    <!-- TRENDING -->
     <div class="admin-section" id="sec-trending">
       <div class="admin-card">
         <h3>🔥 قائمة "الأكثر مشاهدة"</h3>
-        <p class="hint">
-          هذه القائمة تظهر في أعلى الصفحة الرئيسية. اضبط الرقم لكل مباراة (1 = يظهر أولاً). المباريات التي بلا رقم لا تظهر في القائمة.
-        </p>
-        <div class="admin-list" id="trendingList">
-          <div class="admin-empty">جارٍ التحميل...</div>
-        </div>
+        <p class="hint">تظهر في أعلى الصفحة الرئيسية بترتيب الأرقام. استخدم حقل 🔥 في تبويب المباريات لتحديد الترتيب.</p>
+        <div class="admin-list" id="trendingList"></div>
       </div>
     </div>
 
-    <!-- ============ SITE ============ -->
+    <!-- SITE -->
     <div class="admin-section" id="sec-site">
       <div class="admin-card">
         <h3>🌐 شعار الموقع (Logo)</h3>
-        <p class="hint">رابط صورة شعار الموقع الذي يظهر أعلى الصفحة لكل الزوار.</p>
+        <p class="hint">رابط صورة شعار الموقع الذي يظهر أعلى الصفحة.</p>
         <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
-          <div class="logo-preview" id="siteLogoPreview">
-            <span style="font-size:1.5rem">⚽</span>
-          </div>
+          <div class="logo-preview" id="siteLogoPreview"><span style="font-size:1.5rem">⚽</span></div>
           <div class="form-field" style="flex:1;min-width:220px">
             <label>رابط الشعار</label>
             <input type="text" id="siteLogoInput" placeholder="https://...">
@@ -507,15 +295,15 @@ body::after{
       </div>
     </div>
 
-    <!-- ============ ADS ============ -->
+    <!-- ADS -->
     <div class="admin-section" id="sec-ads">
       <div class="admin-card">
         <h3>📢 إدارة الإعلان</h3>
         <div class="form-grid">
-          <div class="form-field"><label>عنوان الإعلان</label><input type="text" id="adTitle" placeholder="عنوان"></div>
-          <div class="form-field"><label>نص الإعلان</label><input type="text" id="adText" placeholder="نص إضافي"></div>
-          <div class="form-field"><label>رابط الصورة</label><input type="text" id="adImage" placeholder="https://..."></div>
-          <div class="form-field"><label>الرابط عند الضغط</label><input type="text" id="adLink" placeholder="https://..."></div>
+          <div class="form-field"><label>عنوان الإعلان</label><input type="text" id="adTitle"></div>
+          <div class="form-field"><label>نص الإعلان</label><input type="text" id="adText"></div>
+          <div class="form-field"><label>رابط الصورة</label><input type="text" id="adImage"></div>
+          <div class="form-field"><label>الرابط عند الضغط</label><input type="text" id="adLink"></div>
           <div class="form-field">
             <label>الحالة</label>
             <select id="adActive">
@@ -528,7 +316,7 @@ body::after{
       </div>
     </div>
 
-    <!-- ============ MAINTENANCE ============ -->
+    <!-- MAINTENANCE -->
     <div class="admin-section" id="sec-maintenance">
       <div class="admin-card">
         <h3>🛠️ وضع الصيانة</h3>
@@ -543,12 +331,11 @@ body::after{
         </div>
         <div class="form-field" style="margin-top:14px">
           <label>رسالة الصيانة</label>
-          <textarea id="maintenanceMsg" placeholder="الموقع تحت الصيانة..."></textarea>
+          <textarea id="maintenanceMsg"></textarea>
         </div>
         <button class="btn" id="saveMaintenanceBtn" style="margin-top:14px">💾 حفظ</button>
       </div>
     </div>
-
   </div>
 </div>
 
@@ -594,7 +381,7 @@ const SESSION_KEY = 'kora_admin_session';
 
 const state = {
   fbMatches   : {},
-  fbServers   : {},
+  fbServers   : {},   // { matchKey: { serverId: {name,url,type,visible,featured,order,fromApi} } }
   fbSettings  : {},
   apiMatches  : [],
   isLoadingApi: false,
@@ -661,7 +448,6 @@ function formatTime(ts){
 function buildUnifiedMatches(){
   const map = new Map();
 
-  // 1) Firebase first
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
     map.set(k, {
       key         : k,
@@ -687,7 +473,6 @@ function buildUnifiedMatches(){
     });
   });
 
-  // 2) API
   (state.apiMatches || []).forEach(am => {
     const k = matchKey(am);
     if(map.has(k)){
@@ -723,7 +508,7 @@ function buildUnifiedMatches(){
 }
 
 /* =====================================================================
-   API load
+   API load + Auto-sync servers to Firebase
    ===================================================================== */
 async function loadApiMatches(status='live', page=1){
   if(state.isLoadingApi) return;
@@ -737,6 +522,10 @@ async function loadApiMatches(status='live', page=1){
     if(!res.ok) throw new Error('API error ' + res.status);
     const data = await res.json();
     state.apiMatches = Array.isArray(data.matches) ? data.matches : [];
+
+    // ⭐ نسخ تلقائي لسيرفرات API إلى Firebase
+    await autoSyncApiServers();
+
     refreshMatchList();
     refreshTrendingList();
     updateStats();
@@ -746,6 +535,67 @@ async function loadApiMatches(status='live', page=1){
     toast('❌ فشل جلب API: ' + e.message, 'err');
   }finally{
     state.isLoadingApi = false;
+  }
+}
+
+/**
+ * ينسخ سيرفرات API إلى Firebase (إذا لم تكن موجودة).
+ * إذا كان السيرفر موجوداً مسبقاً، يحفظ حالة visible/featured/order الخاصة به.
+ */
+async function autoSyncApiServers(){
+  const updates = {};
+  let addedCount = 0;
+
+  for(const am of state.apiMatches){
+    const k = matchKey(am);
+    const apiServers = Array.isArray(am.servers) ? am.servers : [];
+    if(!apiServers.length) continue;
+
+    // نقرأ ما هو موجود حالياً في FB
+    const existingSnap = await get(ref(db, `servers/${k}`));
+    const existing = existingSnap.val() || {};
+
+    // نبني خريطة URL → serverId للموجود
+    const urlToExisting = {};
+    Object.entries(existing).forEach(([sid, s]) => {
+      if(s && s.url) urlToExisting[s.url] = { sid, ...s };
+    });
+
+    apiServers.forEach((s, idx) => {
+      const url = s.url || '';
+      if(!url) return;
+
+      const already = urlToExisting[url];
+      if(already){
+        // موجود مسبقاً — لا نلمس visible/featured/order
+        // لكن نحدّث الاسم إن كان فارغاً
+        if(!already.name && s.name){
+          updates[`servers/${k}/${already.sid}/name`] = s.name;
+        }
+        return;
+      }
+
+      // جديد — نضيفه مع visible=true
+      // نستخدم push-like ID ثابت من URL (لتجنب التكرار)
+      const sid = 'api_' + btoa(encodeURIComponent(url)).replace(/[^a-zA-Z0-9]/g,'').slice(0, 24);
+      updates[`servers/${k}/${sid}`] = {
+        name    : s.name || `Server ${idx + 1}`,
+        url,
+        type    : (s.type || 'direct').toLowerCase(),
+        visible : true,
+        featured: false,
+        order   : idx + 1,
+        fromApi : true
+      };
+      addedCount++;
+    });
+  }
+
+  if(Object.keys(updates).length){
+    await update(ref(db), updates);
+    if(addedCount > 0){
+      console.log(`تم نسخ ${addedCount} سيرفر API إلى Firebase`);
+    }
   }
 }
 
@@ -796,17 +646,20 @@ function updateStats(){
   const trendingCnt = matches.filter(m => m.trending != null).length;
 
   let serverCount = 0;
+  let visibleCount = 0;
   Object.values(state.fbServers || {}).forEach(o => {
-    serverCount += Object.keys(o || {}).length;
+    Object.values(o || {}).forEach(s => {
+      serverCount++;
+      if(s && s.visible !== false) visibleCount++;
+    });
   });
 
   $('statLive').textContent      = liveCnt;
-  $('statServers').textContent   = serverCount;
+  $('statServers').textContent   = `${visibleCount} / ${serverCount}`;
   $('statMatches').textContent   = Object.keys(state.fbMatches || {}).length;
   $('statTrending').textContent  = trendingCnt;
 
-  const maintOn = state.fbSettings?.maintenance === true ||
-                  state.fbSettings?.maintenance === 'true';
+  const maintOn = state.fbSettings?.maintenance === true || state.fbSettings?.maintenance === 'true';
   $('statMaintenance').textContent = maintOn ? '🛠️ مفعّل' : '✅ متوقف';
   $('statMaintenance').style.color = maintOn ? 'var(--danger)' : 'var(--primary)';
 
@@ -824,7 +677,6 @@ function refreshMatchList(){
 
   let matches = buildUnifiedMatches();
 
-  // Filter
   if(state.matchFilter !== 'all'){
     const f = state.matchFilter;
     matches = matches.filter(m => {
@@ -837,7 +689,6 @@ function refreshMatchList(){
     });
   }
 
-  // Search
   if(state.matchSearch.trim()){
     const q = state.matchSearch.trim().toLowerCase();
     matches = matches.filter(m =>
@@ -854,7 +705,14 @@ function refreshMatchList(){
 
   c.innerHTML = matches.map(m => renderMatchCard(m)).join('');
 
-  // Bind events
+  // Restore expanded
+  c.querySelectorAll('.match-admin').forEach(card => {
+    if(state.expandedKeys.has(card.dataset.matchKey)){
+      card.classList.add('expanded');
+    }
+  });
+
+  // Bind: expand
   c.querySelectorAll('.match-admin-head').forEach(el => {
     el.addEventListener('click', (e) => {
       if(e.target.closest('button') || e.target.closest('input') || e.target.closest('select')) return;
@@ -866,14 +724,7 @@ function refreshMatchList(){
     });
   });
 
-  // Restore expanded
-  c.querySelectorAll('.match-admin').forEach(card => {
-    if(state.expandedKeys.has(card.dataset.matchKey)){
-      card.classList.add('expanded');
-    }
-  });
-
-  // Order change
+  // Bind: order
   c.querySelectorAll('[data-order-input]').forEach(inp => {
     inp.addEventListener('change', async () => {
       const key = inp.dataset.orderInput;
@@ -883,27 +734,27 @@ function refreshMatchList(){
     });
   });
 
-  // Trending change
+  // Bind: trending
   c.querySelectorAll('[data-trending-input]').forEach(inp => {
     inp.addEventListener('change', async () => {
       const key = inp.dataset.trendingInput;
       const val = inp.value === '' ? null : (Number(inp.value) || null);
       await saveMatchField(key, { trending: val });
-      toast(val ? '🔥 تم إضافة المباراة للأكثر مشاهدة' : '✅ تم إزالتها من الأكثر مشاهدة');
+      toast(val ? '🔥 تم إضافة المباراة للأكثر مشاهدة' : '✅ تم إزالتها');
     });
   });
 
-  // Toggle visible
+  // Bind: toggle match visible
   c.querySelectorAll('[data-toggle-visible]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.toggleVisible;
       const cur = b.dataset.cur === '1';
       await saveMatchField(key, { visible: !cur });
-      toast(!cur ? '👁️ المباراة ظاهرة للمستخدم' : '🙈 المباراة مخفية');
+      toast(!cur ? '👁️ المباراة ظاهرة' : '🙈 المباراة مخفية');
     });
   });
 
-  // Save match edits
+  // Bind: save match edits
   c.querySelectorAll('[data-save-match]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.saveMatch;
@@ -926,7 +777,7 @@ function refreshMatchList(){
     });
   });
 
-  // Delete match
+  // Bind: delete match (only FB)
   c.querySelectorAll('[data-del-match]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.delMatch;
@@ -937,7 +788,7 @@ function refreshMatchList(){
     });
   });
 
-  // Add server
+  // Bind: add server
   c.querySelectorAll('[data-add-server]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.addServer;
@@ -954,31 +805,24 @@ function refreshMatchList(){
         type: type.trim(),
         visible: true,
         featured: false,
-        order: Date.now()
+        order: Date.now(),
+        fromApi: false
       });
       toast('✅ تمت إضافة السيرفر');
     });
   });
 
-  // Server controls (only FB servers)
-  c.querySelectorAll('[data-del-server]').forEach(b => {
-    b.addEventListener('click', async () => {
-      const [key, sid] = b.dataset.delServer.split('|');
-      if(!confirm('حذف هذا السيرفر نهائياً؟')) return;
-      await remove(ref(db, `servers/${key}/${sid}`));
-      toast('✅ تم حذف السيرفر نهائياً');
-    });
-  });
-
+  // Bind: server visible toggle (works for ALL servers, API or FB)
   c.querySelectorAll('[data-srv-visible]').forEach(b => {
     b.addEventListener('click', async () => {
       const [key, sid] = b.dataset.srvVisible.split('|');
       const cur = b.dataset.cur === '1';
       await update(ref(db, `servers/${key}/${sid}`), { visible: !cur });
-      toast(!cur ? '👁️ السيرفر ظاهر للمستخدم' : '🙈 السيرفر مخفي من المستخدم (لكن يبقى في Firebase)');
+      toast(!cur ? '👁️ السيرفر ظاهر للمستخدم' : '🙈 السيرفر مخفي (لكن موجود في Firebase)');
     });
   });
 
+  // Bind: server featured
   c.querySelectorAll('[data-srv-featured]').forEach(b => {
     b.addEventListener('click', async () => {
       const [key, sid] = b.dataset.srvFeatured.split('|');
@@ -993,11 +837,22 @@ function refreshMatchList(){
     });
   });
 
+  // Bind: server reorder
   c.querySelectorAll('[data-srv-up]').forEach(b => {
     b.addEventListener('click', () => moveServerOrder(b.dataset.srvUp, -1));
   });
   c.querySelectorAll('[data-srv-down]').forEach(b => {
     b.addEventListener('click', () => moveServerOrder(b.dataset.srvDown, +1));
+  });
+
+  // Bind: delete server (FB only — hidden API servers keep in FB)
+  c.querySelectorAll('[data-del-server]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const [key, sid] = b.dataset.delServer.split('|');
+      if(!confirm('حذف هذا السيرفر نهائياً من Firebase؟')) return;
+      await remove(ref(db, `servers/${key}/${sid}`));
+      toast('✅ تم حذف السيرفر نهائياً');
+    });
   });
 }
 
@@ -1005,6 +860,7 @@ function renderMatchCard(m){
   const st = (m.status || '').toLowerCase();
   const dotCls = isLive(m) ? 'live' : isUpcoming(m) ? 'vs' : 'ended';
 
+  // ⭐ نجمع كل السيرفرات من Firebase (بما فيها المنسوخة من API)
   const fbSrv = state.fbServers[m.key] || {};
   const fbList = Object.entries(fbSrv).map(([sid, s]) => ({ sid, ...s, _src: 'fb' }));
   fbList.sort((a, b) => {
@@ -1012,27 +868,27 @@ function renderMatchCard(m){
     if(!a.featured && b.featured) return 1;
     return (a.order || 0) - (b.order || 0);
   });
-  const apiList = (m.apiServers || []).map((s, i) => ({ sid: 'api_' + i, ...s, _src: 'api' }));
-  const allServers = [...fbList, ...apiList];
+
+  // سيرفرات API التي لم تُنسخ بعد (إذا لم يكن هناك نسخة FB)
+  const fbUrls = new Set(fbList.map(s => s.url));
+  const apiOnly = (m.apiServers || []).filter(s => !fbUrls.has(s.url));
+
+  const allServers = [...fbList, ...apiOnly.map((s, i) => ({ ...s, _src: 'api', _apiIdx: i }))];
 
   const serverItems = allServers.length
     ? allServers.map(s => renderServerItem(m.key, s)).join('')
     : '<div class="admin-empty" style="padding:10px">لا توجد سيرفرات. أضف سيرفراً جديداً.</div>';
 
-  // Custom header preview
-  let customPreview = '';
-  if(m.customHeaderImage || m.customHeaderText){
-    customPreview = `
-      <div class="custom-header-preview">
-        ${m.customHeaderImage ? `<img src="${escapeHtml(m.customHeaderImage)}" alt="" onerror="this.style.display='none'">` : ''}
-        <div class="txt">${escapeHtml(m.customHeaderText || '')}</div>
-      </div>`;
-  } else {
-    customPreview = `
-      <div class="custom-header-preview">
-        <div class="empty">لا يوجد نص/صورة فوق البث حالياً — أضف من الحقول بالأعلى</div>
-      </div>`;
-  }
+  const customPreview = (m.customHeaderImage || m.customHeaderText) ? `
+    <div class="custom-header-preview">
+      ${m.customHeaderImage ? `<img src="${escapeHtml(m.customHeaderImage)}" alt="" onerror="this.style.display='none'">` : ''}
+      <div class="txt">${escapeHtml(m.customHeaderText || '')}</div>
+    </div>
+  ` : `
+    <div class="custom-header-preview">
+      <div class="empty">لا يوجد نص/صورة فوق البث حالياً</div>
+    </div>
+  `;
 
   return `
     <div class="match-admin ${isLive(m) ? 'live' : ''}" data-match-key="${escapeHtml(m.key)}">
@@ -1051,17 +907,14 @@ function renderMatchCard(m){
             • السيرفرات: ${allServers.length}
           </div>
         </div>
-
         <div class="match-admin-order" title="ترتيب الظهور (1 = فوق)">
           <label>#</label>
           <input type="number" min="1" data-order-input="${escapeHtml(m.key)}" value="${m.order ?? 9999}">
         </div>
-
         <div class="match-admin-trending" title="الأكثر مشاهدة (1 = أول)">
           <label>🔥</label>
           <input type="number" min="1" data-trending-input="${escapeHtml(m.key)}" value="${m.trending ?? ''}" placeholder="—">
         </div>
-
         <div class="match-admin-actions">
           <button class="icon-btn ${m.visible === false ? '' : 'active'}" data-toggle-visible="${escapeHtml(m.key)}" data-cur="${m.visible === false ? 0 : 1}">
             ${m.visible === false ? '🙈 مخفي' : '👁️ ظاهر'}
@@ -1107,21 +960,22 @@ function renderServerItem(matchKey, s){
   const visible = s.visible !== false;
   const featured = !!s.featured;
 
+  // إذا لم يكن منسوخاً إلى Firebase، نظهر زر "نسخ إلى Firebase" لتتمكن من التحكم به
   const badges = `
     ${featured ? '<span class="server-admin-badge featured">⭐ أساسي</span>' : ''}
-    ${!visible ? '<span class="server-admin-badge hidden">🙈 مخفي عن المستخدم</span>' : ''}
-    <span class="server-admin-badge ${isFB ? 'fb' : 'api'}">${isFB ? 'Firebase' : 'API'}</span>
+    ${!visible ? '<span class="server-admin-badge hidden">🙈 مخفي</span>' : ''}
+    <span class="server-admin-badge ${isFB ? 'fb' : 'api'}">${isFB ? 'Firebase' : 'API (غير منسوخ)'}</span>
   `;
 
   const actions = isFB ? `
-    <button class="icon-btn ${featured ? 'featured-active' : ''}" data-srv-featured="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" title="تعيين كسيرفر أساسي يفتح أولاً">⭐</button>
-    <button class="icon-btn ${visible ? 'active' : ''}" data-srv-visible="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" data-cur="${visible ? 1 : 0}" title="إظهار/إخفاء من المستخدم">
+    <button class="icon-btn ${featured ? 'featured-active' : ''}" data-srv-featured="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" title="سيرفر أساسي">⭐</button>
+    <button class="icon-btn ${visible ? 'active' : ''}" data-srv-visible="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" data-cur="${visible ? 1 : 0}" title="إظهار/إخفاء">
       ${visible ? '👁️' : '🙈'}
     </button>
     <button class="icon-btn" data-srv-up="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" title="أعلى">⬆️</button>
     <button class="icon-btn" data-srv-down="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" title="أسفل">⬇️</button>
     <button class="icon-btn danger" data-del-server="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" title="حذف نهائي">🗑️</button>
-  ` : `<span style="font-size:.7rem;color:var(--text-muted);font-weight:700">للقراءة فقط (من API)</span>`;
+  ` : `<span style="font-size:.7rem;color:var(--text-muted);font-weight:700">اضغط "نسخ سيرفرات API" بالأعلى للتحكم</span>`;
 
   return `
     <div class="server-admin-item ${featured ? 'featured' : ''} ${!visible ? 'hidden-srv' : ''} ${!isFB ? 'api-srv' : ''}">
@@ -1135,7 +989,7 @@ function renderServerItem(matchKey, s){
 }
 
 /* =====================================================================
-   Trending list (tab)
+   Trending list
    ===================================================================== */
 function refreshTrendingList(){
   const c = $('trendingList');
@@ -1150,14 +1004,14 @@ function refreshTrendingList(){
     return;
   }
 
-  c.innerHTML = matches.map((m, idx) => `
+  c.innerHTML = matches.map(m => `
     <div class="admin-item" style="background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--warn),#ff8f00);display:grid;place-items:center;font-weight:900;color:#04120a;font-family:'Orbitron',sans-serif">${m.trending}</div>
       <div style="flex:1;min-width:180px">
         <div style="font-weight:900;font-size:.92rem;margin-bottom:3px">${escapeHtml(m.homeName || '')} vs ${escapeHtml(m.awayName || '')}</div>
-        <div style="font-size:.74rem;color:var(--text-muted);font-weight:700">${escapeHtml(m.leagueName || '')} • ${escapeHtml(m.status || '')} ${m.matchTime ? ' • ' + formatTime(m.matchTime) : ''}</div>
+        <div style="font-size:.74rem;color:var(--text-muted);font-weight:700">${escapeHtml(m.leagueName || '')} • ${escapeHtml(m.status || '')}</div>
       </div>
-      <button class="btn ghost btn-sm" data-trend-edit="${escapeHtml(m.key)}">✏️ تعديل الترتيب</button>
+      <button class="btn ghost btn-sm" data-trend-edit="${escapeHtml(m.key)}">✏️ تعديل</button>
       <button class="btn danger btn-sm" data-trend-remove="${escapeHtml(m.key)}">🗑️ إزالة</button>
     </div>
   `).join('');
@@ -1177,7 +1031,7 @@ function refreshTrendingList(){
   c.querySelectorAll('[data-trend-remove]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.trendRemove;
-      if(!confirm('إزالة هذه المباراة من قائمة الأكثر مشاهدة؟')) return;
+      if(!confirm('إزالة من قائمة الأكثر مشاهدة؟')) return;
       await saveMatchField(key, { trending: null });
       toast('✅ تم الإزالة');
     });
@@ -1185,7 +1039,7 @@ function refreshTrendingList(){
 }
 
 /* =====================================================================
-   Save field
+   Save match field
    ===================================================================== */
 async function saveMatchField(key, fields){
   const existing = state.fbMatches[key] || {};
@@ -1282,28 +1136,21 @@ $('addManualMatchBtn').addEventListener('click', async () => {
 });
 
 /* =====================================================================
-   Site Logo
+   Site Logo / Ads / Maintenance
    ===================================================================== */
 function loadSiteLogoUI(){
   const url = state.fbSettings?.siteLogo || '';
   $('siteLogoInput').value = url;
   const box = $('siteLogoPreview');
-  if(url){
-    box.innerHTML = `<img src="${escapeHtml(url)}" alt="" onerror="this.style.display='none'">`;
-  } else {
-    box.innerHTML = `<span style="font-size:1.5rem">⚽</span>`;
-  }
+  box.innerHTML = url
+    ? `<img src="${escapeHtml(url)}" alt="" onerror="this.style.display='none'">`
+    : `<span style="font-size:1.5rem">⚽</span>`;
 }
-
 $('saveSiteLogoBtn').addEventListener('click', async () => {
-  const url = $('siteLogoInput').value.trim();
-  await update(ref(db, 'settings'), { siteLogo: url });
+  await update(ref(db, 'settings'), { siteLogo: $('siteLogoInput').value.trim() });
   toast('✅ تم حفظ شعار الموقع');
 });
 
-/* =====================================================================
-   Ad
-   ===================================================================== */
 function loadAdUI(){
   const ad = state.fbSettings?.ad || {};
   $('adTitle').value  = ad.title  || '';
@@ -1312,7 +1159,6 @@ function loadAdUI(){
   $('adLink').value   = ad.link   || '';
   $('adActive').value = ad.active ? 'true' : 'false';
 }
-
 $('saveAdBtn').addEventListener('click', async () => {
   await update(ref(db, 'settings'), {
     ad: {
@@ -1326,15 +1172,11 @@ $('saveAdBtn').addEventListener('click', async () => {
   toast('✅ تم حفظ الإعلان');
 });
 
-/* =====================================================================
-   Maintenance
-   ===================================================================== */
 function loadMaintenanceUI(){
   const on = state.fbSettings?.maintenance === true || state.fbSettings?.maintenance === 'true';
   $('maintenanceToggle').value = on ? 'true' : 'false';
   $('maintenanceMsg').value = state.fbSettings?.maintenanceMsg || '';
 }
-
 $('saveMaintenanceBtn').addEventListener('click', async () => {
   await update(ref(db, 'settings'), {
     maintenance   : $('maintenanceToggle').value === 'true',
@@ -1344,10 +1186,14 @@ $('saveMaintenanceBtn').addEventListener('click', async () => {
 });
 
 /* =====================================================================
-   API Buttons
+   API buttons
    ===================================================================== */
 $('loadApiLiveBtn').addEventListener('click', () => loadApiMatches('live'));
 $('loadApiAllBtn').addEventListener('click',  () => loadApiMatches(''));
+$('syncServersBtn').addEventListener('click', async () => {
+  await autoSyncApiServers();
+  toast('✅ تم نسخ سيرفرات API إلى Firebase');
+});
 $('collapseAllBtn').addEventListener('click', () => {
   document.querySelectorAll('.match-admin').forEach(m => m.classList.remove('expanded'));
   state.expandedKeys.clear();
@@ -1361,7 +1207,6 @@ $('matchSearch').addEventListener('input', (e) => {
   state.matchSearch = e.target.value;
   refreshMatchList();
 });
-
 document.querySelectorAll('.filter-chip').forEach(b => {
   b.addEventListener('click', () => {
     document.querySelectorAll('.filter-chip').forEach(x => x.classList.remove('active'));
@@ -1372,7 +1217,7 @@ document.querySelectorAll('.filter-chip').forEach(b => {
 });
 
 /* =====================================================================
-   Login / Auth
+   Auth
    ===================================================================== */
 function checkSession(){
   try{
