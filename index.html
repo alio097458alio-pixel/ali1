@@ -641,6 +641,99 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
 </style>
+
+
+<script>
+(() => {
+  const dictionary = {
+    "Live": "مباشر",
+    "Upcoming": "لم تبدأ",
+    "Finished": "انتهت",
+    "Not Started": "لم تبدأ",
+    "Half Time": "استراحة بين الشوطين",
+    "Full Time": "انتهت المباراة",
+    "Postponed": "تأجلت",
+    "Cancelled": "أُلغيت",
+    "Unknown": "غير معروف",
+    "Today": "اليوم",
+    "Tomorrow": "غداً",
+    "Yesterday": "أمس",
+    "Premier League": "الدوري الإنجليزي الممتاز",
+    "La Liga": "الدوري الإسباني",
+    "Serie A": "الدوري الإيطالي",
+    "Bundesliga": "الدوري الألماني",
+    "Ligue 1": "الدوري الفرنسي",
+    "Champions League": "دوري أبطال أوروبا",
+    "Europa League": "الدوري الأوروبي",
+    "Egyptian Premier League": "الدوري المصري الممتاز",
+    "Egypt": "مصر",
+    "Search": "بحث",
+    "All": "الكل",
+    "Watch": "مشاهدة",
+    "Channels": "القنوات",
+    "No matches found": "لا توجد مباريات",
+    "Loading": "جاري التحميل",
+    "Error": "حدث خطأ",
+    "Home": "الملعب",
+    "Away": "الضيف",
+    "Goals": "الأهداف",
+    "Red Card": "بطاقة حمراء",
+    "Yellow Card": "بطاقة صفراء"
+  };
+
+  const normalize = text => text.trim();
+
+  function translateText(text) {
+    const key = normalize(text);
+    return dictionary[key] || text;
+  }
+
+  function translatePage() {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+      const text = node.nodeValue;
+      const translated = translateText(text);
+
+      if (translated !== text) {
+        node.nodeValue = translated;
+      }
+    });
+
+    document.querySelectorAll(
+      'input[placeholder], button[title], img[alt]'
+    ).forEach(el => {
+      ['placeholder', 'title', 'alt'].forEach(attr => {
+        if (el.hasAttribute(attr)) {
+          const value = el.getAttribute(attr);
+          el.setAttribute(attr, translateText(value));
+        }
+      });
+    });
+  }
+
+  translatePage();
+
+  const observer = new MutationObserver(() => {
+    translatePage();
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+})();
+</script>
+
+
+  
 </head>
 <body>
 
