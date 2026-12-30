@@ -69,7 +69,6 @@ body::after{
 ::-webkit-scrollbar-thumb:hover{background:var(--primary)}
 ::selection{background:var(--primary);color:#04120a}
 
-/* HEADER */
 header{
   position:sticky;top:0;z-index:100;
   background:rgba(5,8,15,.78);
@@ -115,14 +114,12 @@ header::after{
 }
 @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
 
-/* VIEWS */
 #homeView{display:block;animation:fadeIn .3s ease}
 #streamPageView{display:none;animation:fadeIn .3s ease}
 body.stream-mode #homeView{display:none}
 body.stream-mode #streamPageView{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* HERO */
 .hero{max-width:1400px;margin:0 auto;padding:36px 20px 8px;text-align:center;position:relative}
 .hero h1{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
 .hero h1 .grad{
@@ -133,7 +130,6 @@ body.stream-mode #streamPageView{display:block}
 @keyframes gradShift{to{background-position:200% center}}
 .hero p{color:var(--text-muted);font-size:.95rem;font-weight:600;max-width:640px;margin:0 auto}
 
-/* CONTROLS */
 .controls{
   max-width:1400px;margin:26px auto 0;padding:0 20px;
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;
@@ -163,7 +159,6 @@ body.stream-mode #streamPageView{display:block}
 .tab.active .dot{background:#04120a;box-shadow:none}
 .tab:not(.active):hover{color:var(--text);background:rgba(255,255,255,.06)}
 
-/* STATS */
 .stats{
   max-width:1400px;margin:22px auto 0;padding:0 20px;
   display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
@@ -186,7 +181,6 @@ body.stream-mode #streamPageView{display:block}
 .stat-value.ended{color:var(--text-muted);text-shadow:none}
 .stat-value.upcoming{color:var(--accent);text-shadow:0 0 20px rgba(79,195,247,.4)}
 
-/* SECTION HEADER */
 .section-head{max-width:1400px;margin:34px auto 0;padding:0 20px;display:flex;align-items:center;gap:12px}
 .section-head .line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
 .section-title{font-size:1.1rem;font-weight:900;display:flex;align-items:center;gap:9px;color:var(--text)}
@@ -195,7 +189,6 @@ body.stream-mode #streamPageView{display:block}
   color:#04120a;font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:900;
 }
 
-/* MATCHES GRID — عمود واحد بعرض الصفحة */
 .matches-grid{
   max-width:1400px;margin:20px auto 60px;padding:0 20px;
   display:grid;grid-template-columns:1fr;gap:16px;
@@ -338,7 +331,6 @@ body.stream-mode #streamPageView{display:block}
 }
 .watch-btn:disabled::before{display:none}
 
-/* LOADER & EMPTY */
 .loader-wrap{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:80px 20px}
 .loader{
   width:60px;height:60px;border-radius:50%;
@@ -356,7 +348,6 @@ body.stream-mode #streamPageView{display:block}
 .empty h3{color:var(--text);font-size:1.15rem;margin-bottom:8px;font-weight:800}
 .empty p{font-size:.88rem}
 
-/* PAGINATION */
 .pagination{
   max-width:1400px;margin:0 auto 60px;padding:0 20px;
   display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
@@ -378,7 +369,6 @@ body.stream-mode #streamPageView{display:block}
   border:1px solid var(--border);font-family:'Orbitron',sans-serif;
 }
 
-/* AD BANNER */
 .ad-banner{max-width:1400px;margin:20px auto;padding:0 20px}
 .ad-card{
   background:linear-gradient(145deg,rgba(79,195,247,.1),rgba(179,136,255,.1));
@@ -404,7 +394,6 @@ body.stream-mode #streamPageView{display:block}
 }
 .ad-link:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(79,195,247,.4)}
 
-/* STREAM VIEW */
 .stream-page{max-width:1400px;margin:24px auto 60px;padding:0 20px}
 .stream-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .back-btn{
@@ -460,7 +449,11 @@ body.stream-mode #streamPageView{display:block}
   border-radius:14px;overflow:hidden;border:1px solid var(--border);
   box-shadow:0 8px 30px rgba(0,0,0,.6);
 }
-.player-container video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.player-container video,
+.player-container iframe{
+  width:100%;height:100%;object-fit:contain;background:#000;display:block;
+  border:none;
+}
 .player-msg{
   position:absolute;inset:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:12px;
@@ -546,7 +539,6 @@ body.stream-mode #streamPageView{display:block}
 }
 .note-box strong{color:var(--accent)}
 
-/* FOOTER */
 footer{
   border-top:1px solid var(--border);padding:40px 20px 30px;
   text-align:center;color:var(--text-muted);font-size:.82rem;line-height:1.9;position:relative;
@@ -566,7 +558,6 @@ footer .stats-line span{color:var(--text-2);font-weight:700}
 footer .stats-line strong{color:var(--primary)}
 footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;margin-inline:auto}
 
-/* RESPONSIVE */
 @media (max-width:1024px){.stream-layout{grid-template-columns:1fr}}
 
 @media (max-width:768px){
@@ -617,18 +608,16 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 
 <script>
 /* =====================================================================
-   🌐 قاموس الترجمة الشامل (فرق + دوريات + حالات)
+   🌐 قاموس الترجمة الشامل
    ===================================================================== */
 (() => {
   const translations = {
-    // ── الدوريات ──────────────────────────────────────────────
     "English Premier League": "الدوري الإنجليزي الممتاز",
     "Premier League": "الدوري الإنجليزي الممتاز",
     "Egypt Premier League": "الدوري المصري الممتاز",
     "Iraq Stars League": "دوري نجوم العراق",
     "Saudi Pro League": "دوري روشن السعودي",
     "Saudi First Division": "دوري الدرجة الأولى السعودي",
-    "Giải bóng đá Hạng nhất Ả Rập Xê Út": "دوري الدرجة الأولى السعودي",
     "La Liga": "الدوري الإسباني",
     "Spanish La Liga": "الدوري الإسباني",
     "Serie A": "الدوري الإيطالي",
@@ -647,7 +636,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "CAF Champions League": "دوري أبطال أفريقيا",
     "FIFA Club World Cup": "كأس العالم للأندية",
 
-    // ── الفرق المصرية ─────────────────────────────────────────
     "Tala'ea El Gaish": "طلائع الجيش",
     "Talaea El Gaish": "طلائع الجيش",
     "Ceramica Cleopatra FC": "سيراميكا كليوباترا",
@@ -690,7 +678,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "FC Masr": "إف سي مصر",
     "Masr FC": "إف سي مصر",
 
-    // ── الفرق العراقية ────────────────────────────────────────
     "Al Talaba": "الطلبة",
     "Al-Talaba": "الطلبة",
     "Mosul FC": "الموصل",
@@ -713,7 +700,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "Newroz": "نوروز",
     "Zakho": "زاخو",
 
-    // ── الفرق السعودية ────────────────────────────────────────
     "Al Wehda Mecca": "الوحدة السعودي",
     "Al Wehda": "الوحدة السعودي",
     "Al Wehda FC": "الوحدة السعودي",
@@ -753,7 +739,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "Damac": "ضمك",
     "Al Kholood": "الخلود",
 
-    // ── فرق إنجليزية ──────────────────────────────────────────
     "Aston Villa": "أستون فيلا",
     "Liverpool": "ليفربول",
     "Manchester United": "مانشستر يونايتد",
@@ -783,7 +768,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "Ipswich Town": "إيبسويتش تاون",
     "Ipswich": "إيبسويتش تاون",
 
-    // ── فرق أوروبية ───────────────────────────────────────────
     "Real Madrid": "ريال مدريد",
     "Barcelona": "برشلونة",
     "Atletico Madrid": "أتلتيكو مدريد",
@@ -821,7 +805,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "PSV": "آيندهوفن",
     "Feyenoord": "فينورد",
 
-    // ── فرق عربية أخرى ────────────────────────────────────────
     "Al Ain": "العين",
     "Al Wasl": "الوصل",
     "Shabab Al Ahli": "شباب الأهلي",
@@ -843,7 +826,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
     "Étoile du Sahel": "النجم الساحلي",
     "CS Sfaxien": "النادي الصفاقسي",
 
-    // ── حالات المباراة ────────────────────────────────────────
     "Live": "مباشر",
     "Not Started": "لم تبدأ",
     "Upcoming": "لم تبدأ",
@@ -933,7 +915,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 <div class="orb orb-2"></div>
 <div class="orb orb-3"></div>
 
-<!-- HEADER -->
 <header>
   <div class="header-inner">
     <div class="logo" id="logoHome" title="العودة للرئيسية">
@@ -949,7 +930,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   </div>
 </header>
 
-<!-- HOME VIEW -->
 <main id="homeView">
   <section class="hero">
     <h1>شاهد مباريات كرة القدم <span class="grad">مباشرة</span> بجودة عالية ⚽</h1>
@@ -994,7 +974,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   </div>
 </main>
 
-<!-- STREAM VIEW -->
 <section id="streamPageView" class="stream-page">
   <div class="stream-topbar">
     <button class="back-btn" id="backToHomeBtn">→ العودة للمباريات</button>
@@ -1048,7 +1027,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="brand">KORA LIVE PRO</div>
   <div>منصة بث مباريات كرة القدم المباشر</div>
@@ -1064,9 +1042,6 @@ footer .disclaimer{margin-top:14px;font-size:.72rem;opacity:.7;max-width:640px;m
 </footer>
 
 <script type="module">
-/* =====================================================================
-   Firebase
-   ===================================================================== */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getDatabase, ref, onValue, set, update, get }
   from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
@@ -1082,9 +1057,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getDatabase(app);
 
-/* =====================================================================
-   API Config (RapidAPI)
-   ===================================================================== */
 const CONFIG = {
   API_KEY : 'f21513f461mshbb73f8a3498b762p1c3613jsnf7e9a449c881',
   API_HOST: 'football-live-streaming-api.p.rapidapi.com',
@@ -1095,12 +1067,7 @@ const HEADERS = {
   'X-RapidAPI-Host': CONFIG.API_HOST
 };
 
-/* =====================================================================
-   Matchora Config (مصدر سيرفرات إضافي)
-   ===================================================================== */
-const MATCHORA = {
-  BASE: 'https://matchora.st'
-};
+const MATCHORA = { BASE: 'https://matchora.st' };
 
 /* =====================================================================
    State
@@ -1113,6 +1080,7 @@ const state = {
   matches        : [],
   pagination     : null,
   loading        : false,
+  refreshing     : false,
   currentMatch   : null,
   currentServer  : null,
   currentHls     : null,
@@ -1120,9 +1088,9 @@ const state = {
   fbMatches      : {},
   fbServers      : {},
   fbSettings     : {},
-  matchoraCache  : {},   // { matchKey: [channels] }
-  matchoraAll    : {},   // { matchKey: matchoraMatch } للبحث السريع
-  endedPersisted : {},   // { matchKey: true } لتفادي تكرار الحفظ
+  matchoraCache  : {},
+  matchoraIndex  : {},   // normalized (home+away) → matchora match
+  endedPersisted : {},
   lastSyncTime   : 0
 };
 
@@ -1153,6 +1121,8 @@ function formatDate(ts){
   if(isNaN(d.getTime())) return '';
   return d.toLocaleDateString('ar-EG', {day:'2-digit', month:'short'});
 }
+
+/* ⭐ statusLabel موحّد */
 function statusLabel(s){
   const st = (s || '').toLowerCase();
   if(st === 'live' || st === 'inprogress' || st === '1h' || st === '2h' || st === 'ht')
@@ -1163,6 +1133,7 @@ function statusLabel(s){
     return {text:'منتهية', cls:'ended'};
   return {text: s || '—', cls:'ended'};
 }
+
 function isLive(m){
   const st = (m.match_status || m.status || '').toLowerCase();
   return st === 'live' || st === 'inprogress' || st === '1h' || st === '2h' || st === 'ht';
@@ -1179,16 +1150,18 @@ function escapeHtml(str){
   if(str == null) return '';
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+/* ⭐ matchKey موحّد - يستخدم تطبيع الوقت */
 function matchKey(m){
-  return String(
-    m.id ?? m.match_id ?? m.matchId ??
-    `${(m.home_team_name || m.homeName || m.home || '').toLowerCase().replace(/\s+/g,'-')}-${(m.away_team_name || m.awayName || m.away || '').toLowerCase().replace(/\s+/g,'-')}-${m.match_time || m.matchTime || m.kickoff || 0}`
-  );
+  const idPart = m.id ?? m.match_id ?? m.matchId;
+  if(idPart) return String(idPart);
+  const home = (m.home_team_name || m.homeName || m.home || '').toLowerCase().replace(/\s+/g,'-');
+  const away = (m.away_team_name || m.awayName || m.away || '').toLowerCase().replace(/\s+/g,'-');
+  const time = Math.floor(Number(m.match_time || m.matchTime || m.kickoff || 0) / 3600) * 3600;
+  return `${home}-${away}-${time}`;
 }
 
-/* =====================================================================
-   🔥 مطابقة أسماء الفرق (لربط matchora مع API)
-   ===================================================================== */
+/* ⭐ normalizeTeamName */
 function normalizeTeamName(s){
   return String(s || '').toLowerCase()
     .replace(/fc|sc|club|united|city|sporting|sport|c\.?f\.?/g, '')
@@ -1196,20 +1169,18 @@ function normalizeTeamName(s){
     .trim();
 }
 
+/* ⭐ findMatchingKey - يستخدم matchoraIndex */
 function findMatchingKey(homeName, awayName){
   const hNorm = normalizeTeamName(homeName);
   const aNorm = normalizeTeamName(awayName);
 
-  for(const [key, m] of Object.entries(state.matchoraAll)){
-    const mh = normalizeTeamName(m.home);
-    const ma = normalizeTeamName(m.away);
-    if(
-      (hNorm === mh && aNorm === ma) ||
-      (hNorm === ma && aNorm === mh)
-    ){
-      return key;
-    }
-  }
+  // بحث سريع عبر الفهرس
+  const directKey = `${hNorm}__${aNorm}`;
+  if(state.matchoraIndex[directKey]) return state.matchoraIndex[directKey];
+
+  const reverseKey = `${aNorm}__${hNorm}`;
+  if(state.matchoraIndex[reverseKey]) return state.matchoraIndex[reverseKey];
+
   return null;
 }
 
@@ -1273,6 +1244,8 @@ function mergeStoredMatches(){
     const moKey = findMatchingKey(m.home_team_name, m.away_team_name);
     if(moKey && state.matchoraCache[moKey]){
       m._matchoraServers = state.matchoraCache[moKey];
+    } else {
+      m._matchoraServers = [];
     }
   });
 
@@ -1301,10 +1274,11 @@ function mergeStoredMatches(){
         _fbServers     : state.fbServers[k] || null
       };
 
-      // ⭐ دمج سيرفرات matchora للمباريات اليدوية أيضاً
       const moKey = findMatchingKey(newMatch.home_team_name, newMatch.away_team_name);
       if(moKey && state.matchoraCache[moKey]){
         newMatch._matchoraServers = state.matchoraCache[moKey];
+      } else {
+        newMatch._matchoraServers = [];
       }
 
       matches.push(newMatch);
@@ -1323,7 +1297,7 @@ function mergeStoredMatches(){
 }
 
 /* =====================================================================
-   Apply Settings (صيانة + شعار + إعلان)
+   Apply Settings
    ===================================================================== */
 function applySettings(){
   const s = state.fbSettings || {};
@@ -1406,7 +1380,7 @@ async function fetchMatches(){
     state.allMatches = Array.isArray(data.matches) ? data.matches : [];
     state.pagination = data.pagination || null;
 
-    // ⭐ جلب سيرفرات matchora (بشكل غير متزامن)
+    // ⭐ جلب matchora (غير متزامن)
     fetchMatchoraServers().catch(console.warn);
 
     mergeStoredMatches();
@@ -1428,14 +1402,11 @@ async function fetchMatches(){
 }
 
 /* =====================================================================
-   🎯 جلب سيرفرات matchora + دمجها تلقائياً
+   🎯 Fetch Matchora Servers
    ===================================================================== */
 async function fetchMatchoraServers(){
-  // نجلب صفحة matchora الرئيسية/البث المباشر
-  // محاولة عبر endpoint مباشر
+  // محاولة 1: HTML
   try {
-    // ملاحظة: matchora.st قد تستخدم CORS أو HTML scraping
-    // نستخدم fetch مع mode: cors (قد يعمل أو يفشل حسب الخادم)
     const res = await fetch(MATCHORA.BASE + '/', {
       method: 'GET',
       headers: { 'Accept': 'text/html' }
@@ -1449,11 +1420,10 @@ async function fetchMatchoraServers(){
       }
     }
   } catch(e){
-    // CORS قد يمنع - نستخدم بديل: جلب JSON API إذا متاح
-    console.warn('Matchora fetch failed:', e.message);
+    console.warn('Matchora HTML fetch failed:', e.message);
   }
 
-  // محاولة ثانية: endpoints محتملة لـ API
+  // محاولة 2: JSON API
   try {
     const apiRes = await fetch(MATCHORA.BASE + '/api/matches', {
       method: 'GET',
@@ -1463,16 +1433,17 @@ async function fetchMatchoraServers(){
       const json = await apiRes.json();
       if(Array.isArray(json.matches)){
         mergeMatchoraData(json.matches);
+      } else if(Array.isArray(json.data)){
+        mergeMatchoraData(json.data);
       }
     }
   } catch(e){ /* ignore */ }
 }
 
 function parseMatchoraHTML(html){
-  // استخراج JSON داخل HTML (إن وجد)
   const matches = [];
   try {
-    // نبحث عن data attributes أو script tags تحتوي JSON
+    // استخراج JSON من script tags
     const scriptRegex = /<script[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/g;
     let match;
     while((match = scriptRegex.exec(html)) !== null){
@@ -1481,6 +1452,15 @@ function parseMatchoraHTML(html){
         if(data.matches) matches.push(...data.matches);
         if(data.data?.matches) matches.push(...data.data.matches);
         if(Array.isArray(data)) matches.push(...data);
+      } catch(e){ /* ignore */ }
+    }
+
+    // استخراج من data-* attributes
+    const dataRegex = /data-match=["']([^"']+)["']/g;
+    while((match = dataRegex.exec(html)) !== null){
+      try {
+        const data = JSON.parse(match[1].replace(/&quot;/g, '"'));
+        if(data.home && data.away) matches.push(data);
       } catch(e){ /* ignore */ }
     }
   } catch(e){ /* ignore */ }
@@ -1506,33 +1486,43 @@ function mergeMatchoraData(matches){
     // تخزين كل بيانات matchora
     state.matchoraAll[key] = mo;
 
-    // استخراج السيرفرات
+    // تحديث الفهرس
+    const hNorm = normalizeTeamName(mo.home);
+    const aNorm = normalizeTeamName(mo.away);
+    state.matchoraIndex[`${hNorm}__${aNorm}`] = key;
+    state.matchoraIndex[`${aNorm}__${hNorm}`] = key;
+
     const channels = Array.isArray(mo.channels) ? mo.channels : [];
     if(channels.length){
-      const servers = channels.map(ch => ({
-        sid: 'mo_' + ch.id,
-        name: ch.name || 'Channel',
-        url: ch.embed_url || `${MATCHORA.BASE}/embed/channel/${ch.id}`,
-        type: 'direct',
-        embed: true,
-        country: ch.country || '',
-        quality: ch.quality || 'SD',
-        visible: true,
-        featured: false,
-        order: Date.now() + Math.random(),
-        fromMatchora: true
-      }));
-
+      // ⭐ دمج ذكي يحافظ على visible/featured
       const prev = state.matchoraCache[key] || [];
-      const prevIds = new Set(prev.map(s => s.sid));
+      const prevById = {};
+      prev.forEach(s => { prevById[s.sid] = s; });
 
-      servers.forEach(s => {
-        if(!prevIds.has(s.sid)){
-          added++;
-        }
+      const servers = channels.map((ch, idx) => {
+        const sid = 'mo_' + ch.id;
+        const prevS = prevById[sid];
+        return {
+          sid,
+          name: ch.name || `Channel ${idx+1}`,
+          url: ch.embed_url || `${MATCHORA.BASE}/embed/channel/${ch.id}`,
+          type: 'direct',
+          embed: true,
+          country: ch.country || '',
+          quality: ch.quality || 'SD',
+          visible: prevS ? prevS.visible !== false : true,
+          featured: prevS ? prevS.featured === true : false,
+          order: prevS ? (prevS.order || idx + 1) : idx + 1,
+          fromMatchora: true
+        };
       });
 
-      // استبدال (مع الحفاظ على visibility المخصصة)
+      // عدّاد الجديد
+      const prevIds = new Set(prev.map(s => s.sid));
+      servers.forEach(s => {
+        if(!prevIds.has(s.sid)) added++;
+      });
+
       state.matchoraCache[key] = servers;
       updated++;
     }
@@ -1540,8 +1530,6 @@ function mergeMatchoraData(matches){
 
   if(added > 0 || updated > 0){
     console.log(`🎯 matchora: ${added} سيرفر جديد، ${updated} تحديث`);
-
-    // ⭐ تطبيق فوري
     mergeStoredMatches();
     applyFiltersAndRender();
     if(state.currentMatch) refreshServersPanel();
@@ -1553,7 +1541,6 @@ function mergeMatchoraData(matches){
    ===================================================================== */
 function applyFiltersAndRender(){
   state.matches = state.allMatches.filter(m => m._visible !== false);
-
   renderMatches();
   renderPagination();
   updateStats();
@@ -1580,9 +1567,7 @@ function renderMatches(){
   });
 }
 
-/* =====================================================================
-   Get ALL visible servers (API + Firebase + matchora)
-   ===================================================================== */
+/* ⭐ getVisibleServers موحّد (API + Firebase + matchora) */
 function getVisibleServers(m){
   const list = [];
   const seenUrls = new Set();
@@ -1597,26 +1582,26 @@ function getVisibleServers(m){
     list.push({ ...s, _sid: sid, _src: 'fb' });
   });
 
-  // 2) API servers (لم تُنسخ)
+  // 2) API servers
   const apiServers = Array.isArray(m.servers) ? m.servers : [];
-  apiServers.forEach(s => {
+  apiServers.forEach((s, idx) => {
     if(!s || !s.url) return;
     if(seenUrls.has(s.url)) return;
     seenUrls.add(s.url);
-    list.push({ ...s, _src: 'api' });
+    list.push({ ...s, _src: 'api', order: s.order ?? (1000 + idx) });
   });
 
-  // 3) matchora servers (إضافية)
+  // 3) matchora servers
   const moServers = m._matchoraServers || [];
-  moServers.forEach(s => {
+  moServers.forEach((s, idx) => {
     if(!s || !s.url) return;
     if(s.visible === false) return;
     if(seenUrls.has(s.url)) return;
     seenUrls.add(s.url);
-    list.push({ ...s, _src: 'matchora' });
+    list.push({ ...s, _src: 'matchora', order: s.order ?? (2000 + idx) });
   });
 
-  // ترتيب: featured ثم order
+  // ترتيب
   list.sort((a, b) => {
     if(a.featured && !b.featured) return -1;
     if(!a.featured && b.featured) return 1;
@@ -1637,7 +1622,6 @@ function buildCard(m, i){
   const visibleServers = getVisibleServers(m);
   const serversCount = visibleServers.length;
 
-  // ⭐ ترجمة
   const homeName = window.translateTeam(m.home_team_name) || 'الفريق المضيف';
   const awayName = window.translateTeam(m.away_team_name) || 'الفريق الضيف';
   const leagueName = window.translateLeague(m.league_name) || 'دوري';
@@ -1659,7 +1643,6 @@ function buildCard(m, i){
     ? `<span class="trending-badge">🔥 #${m.trending}</span>`
     : '';
 
-  // ⭐ نص "منتهية" للمباريات المنتهية
   const endedLabel = ended ? 'منتهية' : st.text;
 
   return `
@@ -1865,6 +1848,13 @@ function stopPlayer(){
     video.removeAttribute('src');
     video.load();
   }catch(e){}
+
+  // ⭐ إزالة iframe إن وُجد
+  const container = $('playerContainer');
+  const oldIframe = container.querySelector('iframe');
+  if(oldIframe) oldIframe.remove();
+
+  video.style.display = 'block';
 }
 
 function playServer(server, el){
@@ -1882,12 +1872,22 @@ function playServer(server, el){
   const type = (server.type || 'direct').toLowerCase();
   const url  = server.url;
 
-  // ⭐ إذا كان embed (iframe) من matchora
+  // ⭐⭐ معالجة embed عبر iframe
   if(server.embed){
-    playerMsg.style.display = 'flex';
-    playerMsg.innerHTML = `<div class="big">🎬</div>
-      <div>هذا السيرفر يعمل كمشغل مدمج</div>
-      <a href="${escapeHtml(url)}" target="_blank" rel="noopener">فتح في نافذة جديدة ↗</a>`;
+    playerMsg.style.display = 'none';
+    video.style.display = 'none';
+
+    const container = $('playerContainer');
+    const iframe = document.createElement('iframe');
+    iframe.src = url;
+    iframe.allowFullscreen = true;
+    iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.border = '0';
+    iframe.style.background = '#000';
+    container.appendChild(iframe);
     return;
   }
 
@@ -1958,7 +1958,7 @@ function tryPlay(url){
 }
 
 /* =====================================================================
-   🔥 حفظ المباريات المنتهية في Firebase تلقائياً
+   🔥 حفظ المباريات المنتهية في Firebase
    ===================================================================== */
 async function persistEndedMatches(){
   const ended = state.allMatches.filter(isEnded);
@@ -1972,7 +1972,7 @@ async function persistEndedMatches(){
     if(state.endedPersisted[k]) continue;
 
     // تحقق: هل موجود في Firebase بالفعل؟
-    if(state.fbMatches[k]) {
+    if(state.fbMatches[k]){
       state.endedPersisted[k] = true;
       continue;
     }
@@ -1990,7 +1990,11 @@ async function persistEndedMatches(){
       status    : 'ended',
       manual    : false,
       endedDate : new Date().toISOString().slice(0,10),
-      visible   : true
+      visible   : true,
+      order     : m.order ?? 9999,
+      trending  : m.trending ?? null,
+      customHeaderImage: m.customHeaderImage || '',
+      customHeaderText : m.customHeaderText  || ''
     };
     added++;
     state.endedPersisted[k] = true;
@@ -2073,27 +2077,32 @@ function showLoader(){
 }
 
 /* =====================================================================
-   Auto Refresh (كل 30 ثانية)
+   Auto Refresh (مع حماية race conditions)
    ===================================================================== */
 function startAutoRefresh(){
-  setInterval(() => {
-    if(!document.hidden && !document.body.classList.contains('stream-mode')){
-      fetchMatches();
+  // تحديث API كل 30 ثانية
+  setInterval(async () => {
+    if(document.hidden) return;
+    if(document.body.classList.contains('stream-mode')) return;
+    if(state.refreshing) return;
+    state.refreshing = true;
+    try {
+      await fetchMatches();
+    } finally {
+      state.refreshing = false;
     }
   }, 30 * 1000);
 
-  // تحديث matchora كل 60 ثانية (منفصل)
+  // تحديث matchora كل 60 ثانية
   setInterval(() => {
-    if(!document.hidden){
-      fetchMatchoraServers().catch(console.warn);
-    }
+    if(document.hidden) return;
+    fetchMatchoraServers().catch(console.warn);
   }, 60 * 1000);
 
   // حفظ المنتهيات كل 5 دقائق
   setInterval(() => {
-    if(!document.hidden){
-      persistEndedMatches().catch(console.warn);
-    }
+    if(document.hidden) return;
+    persistEndedMatches().catch(console.warn);
   }, 5 * 60 * 1000);
 }
 
@@ -2103,7 +2112,6 @@ function startAutoRefresh(){
 (function init(){
   bindFirebase();
   fetchMatches().then(() => {
-    // حفظ المنتهيات بعد أول جلب
     setTimeout(() => persistEndedMatches().catch(console.warn), 3000);
   });
   startAutoRefresh();
