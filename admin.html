@@ -72,6 +72,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .btn.ghost:hover{border-color:var(--primary);color:var(--primary);transform:none}
 .btn.danger{background:linear-gradient(135deg,var(--danger),#c62828);color:#fff;box-shadow:0 4px 18px var(--danger-glow)}
 .btn.warn{background:linear-gradient(135deg,var(--warn),#ff8f00);color:#04120a}
+.btn.accent{background:linear-gradient(135deg,var(--accent),#00b8d4);color:#04120a}
 .btn-sm{padding:7px 14px;font-size:.78rem;border-radius:9px}
 
 .admin-list{display:flex;flex-direction:column;gap:10px}
@@ -154,6 +155,19 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .trending-item .teams{font-weight:900;font-size:.92rem;margin-bottom:3px}
 .trending-item .meta{font-size:.74rem;color:var(--text-muted);font-weight:700}
 
+/* ⭐ قسم المنشورات */
+.post-admin{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;transition:.2s}
+.post-admin:hover{border-color:var(--accent)}
+.post-admin-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.post-admin-preview{width:100px;height:68px;object-fit:cover;border-radius:8px;border:1px solid var(--border);flex-shrink:0;background:#0a0e17}
+.post-admin-info{flex:1;min-width:200px}
+.post-admin-author{font-weight:900;font-size:.9rem;margin-bottom:3px;color:var(--text)}
+.post-admin-text{font-size:.8rem;color:var(--text-2);font-weight:700;line-height:1.6;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post-admin-meta{font-size:.7rem;color:var(--text-muted);font-weight:700;margin-top:5px}
+.post-admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.post-admin-form{background:rgba(79,195,247,.06);border:1px solid rgba(79,195,247,.25);border-radius:12px;padding:16px;margin-bottom:18px}
+.post-admin-form h4{font-size:.92rem;font-weight:900;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
 .auto-refresh-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,.12);color:var(--primary);padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:800;border:1px solid rgba(0,230,118,.3)}
 .auto-refresh-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 1.5s infinite}
 .auto-refresh-badge.paused{background:rgba(122,140,163,.12);color:var(--text-muted);border-color:rgba(122,140,163,.3)}
@@ -166,10 +180,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .toast.info{background:linear-gradient(135deg,#4fc3f7,#00b8d4);color:#04120a}
 @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-/* Responsive - كمبيوتر + أندرويد + تابلت */
-@media (max-width:1024px){
-  .admin-shell{max-width:100%;padding:0 16px}
-}
+@media (max-width:1024px){ .admin-shell{max-width:100%;padding:0 16px} }
 @media (max-width:768px){
   .admin-head{flex-direction:column;align-items:flex-start}
   .admin-title{font-size:1.15rem}
@@ -191,6 +202,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
   .trending-item{padding:10px 12px}
   .trending-item .num{width:32px;height:32px;font-size:.88rem}
   .trending-item .teams{font-size:.85rem}
+  .post-admin-preview{width:80px;height:56px}
 }
 @media (max-width:480px){
   .admin-shell{padding:0 12px}
@@ -258,6 +270,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
         <span class="auto-refresh-badge" id="autoRefreshBadge">🔄 تحديث تلقائي كل 30 ثانية</span>
         <a href="index.html" class="btn ghost btn-sm">🌐 الموقع</a>
         <button class="btn ghost btn-sm" id="refreshBtn">🔄 تحديث</button>
+        <button class="btn accent btn-sm" id="translateAllBtn" title="ترجمة جميع الفرق والدوريات إلى العربية">🌍 ترجمة الكل للعربية</button>
         <button class="btn ghost btn-sm" id="cleanupBtn">🧹 تنظيف</button>
         <button class="btn danger btn-sm" id="logoutBtn">🚪 خروج</button>
       </div>
@@ -270,13 +283,14 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
       <div class="stat-mini"><div class="stat-mini-label">📺 السيرفرات الظاهرة</div><div class="stat-mini-value" id="statServers">0</div></div>
       <div class="stat-mini"><div class="stat-mini-label">⚽ المباريات المخزّنة</div><div class="stat-mini-value" id="statMatches">0</div></div>
       <div class="stat-mini"><div class="stat-mini-label">🔥 الأكثر مشاهدة</div><div class="stat-mini-value" id="statTrending">0</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">📰 المنشورات</div><div class="stat-mini-value" id="statPosts">0</div></div>
       <div class="stat-mini"><div class="stat-mini-label">🛠️ الصيانة</div><div class="stat-mini-value" id="statMaintenance" style="font-size:.95rem">—</div></div>
-      <div class="stat-mini"><div class="stat-mini-label">📢 الإعلان</div><div class="stat-mini-value" id="statAd" style="font-size:.95rem">—</div></div>
     </div>
 
     <div class="admin-tabs">
       <button class="admin-tab active" data-admin="matches">⚽ المباريات</button>
       <button class="admin-tab" data-admin="trending">🔥 الأكثر مشاهدة</button>
+      <button class="admin-tab" data-admin="posts">📰 المنشورات</button>
       <button class="admin-tab" data-admin="site">🌐 الموقع</button>
       <button class="admin-tab" data-admin="ads">📢 الإعلان</button>
       <button class="admin-tab" data-admin="maintenance">🛠️ الصيانة</button>
@@ -285,7 +299,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
     <div class="admin-section active" id="sec-matches">
       <div class="admin-card">
         <h3>⚽ جميع المباريات</h3>
-        <p class="hint">جلب تلقائي من API + Firebase. كل المباريات الصحيحة تظهر هنا.</p>
+        <p class="hint">جلب تلقائي من API + Firebase. كل التعديلات تنعكس على البطاقة نفسها بدون تكرار.</p>
 
         <div class="toolbar">
           <input type="text" id="matchSearch" placeholder="🔍 ابحث باسم فريق أو دوري...">
@@ -353,6 +367,38 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 
         <div class="trending-list" id="trendingList">
           <div class="admin-empty">لا توجد مباريات في "الأكثر مشاهدة".</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⭐ قسم المنشورات -->
+    <div class="admin-section" id="sec-posts">
+      <div class="admin-card">
+        <h3>📰 إدارة المنشورات (الأخبار)</h3>
+        <p class="hint">المنشورات تظهر في نسخة المستخدم أسفل الصفحة (شكل فيسبوك). كل منشور بإعجابات وتعليقات مختلفة تلقائياً.</p>
+
+        <div class="post-admin-form">
+          <h4>➕ منشور جديد</h4>
+          <div class="form-grid">
+            <div class="form-field"><label>الكاتب</label><input type="text" id="newPostAuthor" value="KORA LIVE PRO" placeholder="KORA LIVE PRO"></div>
+            <div class="form-field"><label>الوقت</label><input type="text" id="newPostTime" value="الآن" placeholder="الآن / منذ ساعة"></div>
+            <div class="form-field"><label>رابط الصورة</label><input type="text" id="newPostImage" placeholder="https://..."></div>
+            <div class="form-field"><label>الترتيب</label><input type="number" id="newPostOrder" value="1" min="1"></div>
+          </div>
+          <div class="form-field" style="margin-top:10px">
+            <label>نص المنشور *</label>
+            <textarea id="newPostText" placeholder="نص المنشور... (يمكن استخدام #هاشتاجات)" style="min-height:100px"></textarea>
+          </div>
+          <div class="form-field" style="margin-top:10px">
+            <label>التعليقات (سطر لكل تعليق بصيغة: الاسم|النص)</label>
+            <textarea id="newPostComments" placeholder="أحمد|تعليق رائع!&#10;محمد|استمر 👏" style="min-height:70px"></textarea>
+          </div>
+          <button class="btn" id="addPostBtn" style="margin-top:14px">➕ نشر المنشور</button>
+        </div>
+
+        <h4 style="font-size:.92rem;font-weight:900;color:var(--text);margin:20px 0 12px">📋 المنشورات الحالية</h4>
+        <div class="admin-list" id="postsList">
+          <div class="admin-empty">لا توجد منشورات.</div>
         </div>
       </div>
     </div>
@@ -450,6 +496,7 @@ const state = {
   fbMatches   : {},
   fbServers   : {},
   fbSettings  : {},
+  fbPosts     : {},
   apiMatches  : [],
   isLoadingApi: false,
   authenticated: false,
@@ -470,6 +517,159 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+/* ==================== ترجمة عربية شاملة (مطابقة لكود المستخدم) ==================== */
+const AR_TEAMS = {
+  /* الدوريات */
+  "English Premier League":"الدوري الإنجليزي الممتاز","Premier League":"الدوري الإنجليزي الممتاز",
+  "EFL Championship":"دوري البطولة الإنجليزية","Championship":"دوري البطولة الإنجليزية",
+  "FA Cup":"كأس إنجلترا","Carabao Cup":"كأس الرابطة الإنجليزية","League Cup":"كأس الرابطة الإنجليزية",
+  "Egypt Premier League":"الدوري المصري الممتاز","Egyptian Premier League":"الدوري المصري الممتاز",
+  "Egypt Cup":"كأس مصر","Egypt Second Division":"دوري الدرجة الثانية المصري",
+  "Iraq Stars League":"دوري نجوم العراق","Iraqi Premier League":"دوري نجوم العراق",
+  "Iraq FA Cup":"كأس العراق",
+  "Saudi Pro League":"دوري روشن السعودي","Saudi Professional League":"دوري روشن السعودي",
+  "Saudi King Cup":"كأس خادم الحرمين الشريفين","King Cup":"كأس خادم الحرمين الشريفين",
+  "Saudi Super Cup":"كأس السوبر السعودي",
+  "La Liga":"الدوري الإسباني","LaLiga":"الدوري الإسباني","Copa del Rey":"كأس ملك إسبانيا",
+  "Segunda División":"دوري الدرجة الثانية الإسباني",
+  "Serie A":"الدوري الإيطالي","Serie B":"دوري الدرجة الثانية الإيطالي","Coppa Italia":"كأس إيطاليا",
+  "Bundesliga":"الدوري الألماني","2. Bundesliga":"دوري الدرجة الثانية الألماني","DFB Pokal":"كأس ألمانيا",
+  "Ligue 1":"الدوري الفرنسي","Ligue 2":"دوري الدرجة الثانية الفرنسي","Coupe de France":"كأس فرنسا",
+  "Champions League":"دوري أبطال أوروبا","UEFA Champions League":"دوري أبطال أوروبا",
+  "Europa League":"الدوري الأوروبي","UEFA Europa League":"الدوري الأوروبي",
+  "Conference League":"دوري المؤتمر الأوروبي","UEFA Europa Conference League":"دوري المؤتمر الأوروبي",
+  "UEFA Super Cup":"كأس السوبر الأوروبي","Nations League":"دوري الأمم الأوروبية",
+  "World Cup":"كأس العالم","FIFA World Cup":"كأس العالم","Club World Cup":"كأس العالم للأندية",
+  "Africa Cup of Nations":"كأس أمم أفريقيا","AFCON":"كأس أمم أفريقيا",
+  "CAF Champions League":"دوري أبطال أفريقيا","CAF Confederation Cup":"كأس الكونفدرالية الأفريقية",
+  "AFC Champions League":"دوري أبطال آسيا","AFC Asian Cup":"كأس آسيا",
+  "Arab Cup":"كأس العرب","Gulf Cup":"كأس الخليج",
+  "Eredivisie":"الدوري الهولندي","Primeira Liga":"الدوري البرتغالي","Liga Portugal":"الدوري البرتغالي",
+  "Süper Lig":"الدوري التركي","Super Lig":"الدوري التركي",
+  "Scottish Premiership":"الدوري الاسكتلندي","Russian Premier League":"الدوري الروسي",
+  "Ukrainian Premier League":"الدوري الأوكراني","Belgian Pro League":"الدوري البلجيكي",
+  "Swiss Super League":"الدوري السويسري","Austrian Bundesliga":"الدوري النمساوي",
+  "Greek Super League":"الدوري اليوناني","Danish Superliga":"الدوري الدنماركي",
+  "Allsvenskan":"الدوري السويدي","Eliteserien":"الدوري النرويجي",
+  "Botola Pro":"الدوري المغربي","Botola":"الدوري المغربي",
+  "Ligue 1 Algérie":"الدوري الجزائري","Algerian Ligue 1":"الدوري الجزائري",
+  "Tunisian Ligue 1":"الدوري التونسي","Ligue 1 Tunisia":"الدوري التونسي",
+  "UAE Pro League":"الدوري الإماراتي","Arabian Gulf League":"الدوري الإماراتي",
+  "Qatar Stars League":"دوري نجوم قطر","Kuwait Premier League":"الدوري الكويتي",
+  "Jordanian Pro League":"الدوري الأردني","Lebanese Premier League":"الدوري اللبناني",
+  "Syrian Premier League":"الدوري السوري","Omani League":"الدوري العماني",
+  "Bahraini Premier League":"الدوري البحريني","Yemeni League":"الدوري اليمني",
+  "Libyan Premier League":"الدوري الليبي","Sudanese Premier League":"الدوري السوداني",
+  "MLS":"الدوري الأمريكي","Liga MX":"الدوري المكسيكي","Brasileirão":"الدوري البرازيلي",
+  "Argentine Primera":"الدوري الأرجنتيني","J1 League":"الدوري الياباني","K League":"الدوري الكوري",
+  "Chinese Super League":"الدوري الصيني","A-League":"الدوري الأسترالي",
+  /* فرق مصرية */
+  "Al Ahly":"الأهلي","Ahly":"الأهلي","Zamalek":"الزمالك","Pyramids":"بيراميدز","Pyramids FC":"بيراميدز",
+  "Ismaily":"الإسماعيلي","Al Masry":"المصري","ENPPI":"إنبي","Smouha":"سموحة",
+  "El Gouna":"الجونة","Future FC":"مودرن سبورت","Modern Sport":"مودرن سبورت","Modern Future":"مودرن سبورت",
+  "Ceramica Cleopatra":"سيراميكا كليوباترا","Al Ittihad Alexandria":"الاتحاد السكندري","Ittihad Alexandria":"الاتحاد السكندري",
+  "Al Mokawloon":"المقاولون العرب","Arab Contractors":"المقاولون العرب",
+  "Ghazl El Mahalla":"غزل المحلة","El Mahalla":"غزل المحلة",
+  "Pharco":"فاركو","National Bank":"البنك الأهلي","National Bank of Egypt":"البنك الأهلي",
+  "Tala'ea El Gaish":"طلائع الجيش","El Gaish":"طلائع الجيش",
+  "ZED FC":"زد","Zed":"زد","Baladiyat El Mahalla":"بلدية المحلة",
+  "Al Dakhleya":"الداخلية","Dakhleya":"الداخلية","Aswan":"أسوان","El Entag El Harby":"الإنتاج الحربي",
+  /* السعودية */
+  "Al Nassr":"النصر السعودي","Al Hilal":"الهلال السعودي","Al Ittihad":"الاتحاد السعودي",
+  "Al Ahli Saudi":"الأهلي السعودي","Al Ahli SC":"الأهلي السعودي","Al Shabab":"الشباب السعودي",
+  "Al Ettifaq":"الاتفاق","Al Taawoun":"التعاون","Al Fateh":"الفتح","Al Fayha":"الفيحاء",
+  "Al Khaleej":"الخليج","Al Wehda":"الوحدة السعودي","Al Tai":"الطائي","Al Riyadh":"الرياض",
+  "Al Raed":"الرائد","Al Hazem":"الحزم","Al Okhdood":"الأخدود","Al Kholood":"الخلود",
+  "Damac":"ضمك","Al Qadsiah":"القادسية","Al Orobah":"العروبة","Al Najma":"النجمة",
+  /* العراق */
+  "Al Shorta":"الشرطة العراقي","Al Zawraa":"الزوراء","Al Quwa Al Jawiya":"القوة الجوية",
+  "Al Talaba":"الطلبة","Erbil":"أربيل","Duhok":"دهوك","Mosul FC":"الموصل",
+  "Al Naft":"النفط","Naft Al Wasat":"نفط الوسط","Al Minaa":"الميناء","Karbala":"كربلاء",
+  /* إنجلترا */
+  "Aston Villa":"أستون فيلا","Liverpool":"ليفربول",
+  "Manchester United":"مانشستر يونايتد","Man United":"مانشستر يونايتد","Man Utd":"مانشستر يونايتد",
+  "Manchester City":"مانشستر سيتي","Man City":"مانشستر سيتي",
+  "Arsenal":"آرسنال","Chelsea":"تشيلسي","Tottenham":"توتنهام","Tottenham Hotspur":"توتنهام",
+  "Newcastle":"نيوكاسل","Newcastle United":"نيوكاسل","Brighton":"برايتون","West Ham":"وست هام",
+  "Everton":"إيفرتون","Fulham":"فولهام","Crystal Palace":"كريستال بالاس",
+  "Wolves":"وولفرهامبتون","Wolverhampton":"وولفرهامبتون","Nottingham Forest":"نوتنغهام فورست",
+  "Leicester City":"ليستر سيتي","Leicester":"ليستر سيتي","Southampton":"ساوثهامبتون",
+  "Bournemouth":"بورنموث","Brentford":"برينتفورد","Ipswich Town":"إيبسويتش تاون","Ipswich":"إيبسويتش تاون",
+  "Leeds United":"ليدز يونايتد","Leeds":"ليدز يونايتد","Burnley":"بيرنلي","Sunderland":"سندرلاند",
+  "Norwich City":"نورويتش سيتي","Watford":"واتفورد","Middlesbrough":"ميدلزبره",
+  /* إسبانيا */
+  "Real Madrid":"ريال مدريد","Barcelona":"برشلونة","Atletico Madrid":"أتلتيكو مدريد",
+  "Sevilla":"إشبيلية","Real Betis":"ريال بيتيس","Real Sociedad":"ريال سوسيداد",
+  "Valencia":"فالنسيا","Villarreal":"فياريال","Athletic Bilbao":"أتلتيك بلباو","Athletic Club":"أتلتيك بلباو",
+  "Getafe":"خيتافي","Osasuna":"أوساسونا","Celta Vigo":"سيلتا فيغو","Rayo Vallecano":"رايو فايكانو",
+  "Mallorca":"مايوركا","Girona":"جيرونا","Alaves":"ألافيس","Las Palmas":"لاس بالماس",
+  "Espanyol":"إسبانيول","Leganes":"ليغانيس","Valladolid":"بلد الوليد",
+  /* ألمانيا */
+  "Bayern Munich":"بايرن ميونخ","Bayern":"بايرن ميونخ","Borussia Dortmund":"بوروسيا دورتموند",
+  "Dortmund":"بوروسيا دورتموند","RB Leipzig":"لايبزيغ","Bayer Leverkusen":"باير ليفركوزن",
+  "Leverkusen":"باير ليفركوزن","Eintracht Frankfurt":"آينتراخت فرانكفورت","Frankfurt":"آينتراخت فرانكفورت",
+  "Stuttgart":"شتوتغارت","Wolfsburg":"فولفسبورغ","Borussia Monchengladbach":"بوروسيا مونشنغلادباخ",
+  "Werder Bremen":"فيردر بريمن","Freiburg":"فرايبورغ","Hoffenheim":"هوفنهايم",
+  "Union Berlin":"يونيون برلين","Mainz":"ماينز","Augsburg":"أوغسبورغ",
+  /* إيطاليا */
+  "Juventus":"يوفنتوس","Inter Milan":"إنتر ميلان","Inter":"إنتر ميلان","AC Milan":"ميلان","Milan":"ميلان",
+  "Napoli":"نابولي","Roma":"روما","AS Roma":"روما","Lazio":"لاتسيو",
+  "Atalanta":"أتالانتا","Fiorentina":"فيورنتينا","Bologna":"بولونيا","Torino":"تورينو",
+  "Udinese":"أودينيزي","Genoa":"جنوى","Sampdoria":"سامبدوريا","Sassuolo":"ساسولو",
+  /* فرنسا */
+  "PSG":"باريس سان جيرمان","Paris Saint-Germain":"باريس سان جيرمان",
+  "Marseille":"مارسيليا","Lyon":"ليون","Monaco":"موناكو","Lille":"ليل",
+  "Nice":"نيس","Rennes":"رين","Lens":"لانس","Nantes":"نانت",
+  /* أوروبا */
+  "Benfica":"بنفيكا","Porto":"بورتو","Sporting CP":"سبورتينغ لشبونة","Sporting Lisbon":"سبورتينغ لشبونة",
+  "Ajax":"أياكس","PSV":"آيندهوفن","PSV Eindhoven":"آيندهوفن","Feyenoord":"فينورد",
+  "Celtic":"سلتيك","Rangers":"رينجرز","Galatasaray":"غلطة سراي","Fenerbahce":"فنربخشة",
+  "Besiktas":"بشكتاش","Trabzonspor":"طرابزون سبور",
+  /* آسيا */
+  "Al Ain":"العين","Al Wasl":"الوصل","Shabab Al Ahli":"شباب الأهلي",
+  "Al Sadd":"السد","Al Duhail":"الدحيل","Al Rayyan":"الريان",
+  "Al Arabi":"العربي القطري","Qatar SC":"قطر","Umm Salal":"أم صلال",
+  "Al Kuwait":"الكويت","Al Qadsia":"القادسية الكويتي","Kuwait SC":"الكويت",
+  "Al Faisaly":"الفيصلي","Al Wehdat":"الوحدات","Al Faisaly Jordan":"الفيصلي الأردني",
+  /* أفريقيا */
+  "Espérance":"الترجي","Esperance":"الترجي","Espérance de Tunis":"الترجي التونسي",
+  "Wydad Casablanca":"الوداد البيضاوي","Wydad":"الوداد البيضاوي",
+  "Raja Casablanca":"الرجاء البيضاوي","Raja":"الرجاء البيضاوي",
+  "MC Alger":"المولودية الجزائرية","MCAlgiers":"المولودية الجزائرية",
+  "CR Belouizdad":"شباب بلوزداد","USM Alger":"اتحاد الجزائر",
+  "Etoile du Sahel":"النجم الساحلي","CS Sfaxien":"النادي الصفاقسي","Club Africain":"النادي الأفريقي",
+  "Al Merrikh":"المريخ","Al Hilal Omdurman":"الهلال السوداني",
+  "TP Mazembe":"تي بي مازيمبي","Mamelodi Sundowns":"صن داونز","Kaizer Chiefs":"كايزر تشيفز",
+  /* أمريكا */
+  "Inter Miami":"إنتر ميامي","LA Galaxy":"لوس أنجلوس غالاكسي","LAFC":"لوس أنجلوس",
+  "Club America":"أمريكا","Chivas":"تشيفاس","Tigres":"تيغريس","Monterrey":"مونتيري",
+  "Flamengo":"فلامنغو","Palmeiras":"بالميراس","Santos":"سانتوس","Corinthians":"كورينثيانز",
+  "Boca Juniors":"بوكا جونيورز","River Plate":"ريفر بليت"
+};
+const AR_MAP = new Map(Object.entries(AR_TEAMS).map(([k,v]) => [k.toLowerCase().trim().replace(/\s+/g,' '), v]));
+
+function translateToAr(name){
+  if(!name) return name;
+  const raw = String(name).trim().replace(/\s+/g,' ');
+  const key = raw.toLowerCase();
+  if(AR_MAP.has(key)) return AR_MAP.get(key);
+  const stripped = key.replace(/\b(fc|sc|club|cf|ac|afc|cd|ca|sv|ssc|as|rc)\b/g,'').trim().replace(/\s+/g,' ');
+  if(AR_MAP.has(stripped)) return AR_MAP.get(stripped);
+  for(const [k,v] of AR_MAP){
+    if(k.length > 3 && (key.startsWith(k+' ') || key.endsWith(' '+k) || key === k)) return v;
+  }
+  // ترجمة جزئية
+  const words = raw.split(' ');
+  let changed = false;
+  const translated = words.map(w => {
+    const wl = w.toLowerCase().replace(/[^a-z\u0600-\u06FF]/g,'');
+    if(AR_MAP.has(wl)){ changed = true; return AR_MAP.get(wl); }
+    return w;
+  }).join(' ');
+  return changed ? translated : raw;
+}
+
+/* ==================== Helpers ==================== */
 function matchKey(m){
   const idPart = m.id ?? m.match_id ?? m.matchId;
   if(idPart) return String(idPart);
@@ -478,7 +678,12 @@ function matchKey(m){
   const time = Math.floor(Number(m.match_time || m.matchTime || m.kickoff || 0) / 3600) * 3600;
   return `${home}-${away}-${time}`;
 }
-
+function normalizeTeamKey(s){
+  return String(s || '').toLowerCase()
+    .replace(/fc|sc|club|united|city|sporting|sport|c\.?f\.?/g, '')
+    .replace(/[^a-z0-9\u0600-\u06FF]/g, '')
+    .trim();
+}
 function normalizeStatus(s){
   const st = String(s || '').toLowerCase().trim();
   if(st === 'live' || st === 'inprogress' || st === '1h' || st === '2h' || st === 'ht' || st === 'l') return 'live';
@@ -486,7 +691,6 @@ function normalizeStatus(s){
   if(st === 'vs' || st === 'upcoming' || st === 'notstarted' || st === 'ns' || st === 'soon' || st === 'scheduled') return 'vs';
   return 'vs';
 }
-
 function isLive(m){ return normalizeStatus(m.match_status || m.status) === 'live'; }
 function isUpcoming(m){ return normalizeStatus(m.match_status || m.status) === 'vs'; }
 function isEnded(m){ return normalizeStatus(m.match_status || m.status) === 'ended'; }
@@ -500,7 +704,7 @@ function toast(msg, type='ok'){
     el.style.transition='opacity .3s, transform .3s';
     el.style.opacity='0'; el.style.transform='translateY(10px)';
     setTimeout(()=>el.remove(), 300);
-  }, 2400);
+  }, 2600);
 }
 
 function formatTime(ts){
@@ -510,12 +714,13 @@ function formatTime(ts){
   return d.toLocaleString('ar-EG', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
 }
 
-/* =====================================================================
-   buildUnifiedMatches
-   ===================================================================== */
+/* ==================== ⭐ buildUnifiedMatches مع منع التكرار ==================== */
 function buildUnifiedMatches(){
   const map = new Map();
+  // ⭐ خريطة مطابقة: normalized teams + time → fbKey
+  const fbIndex = new Map();
 
+  // 1) Firebase أولاً
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
     if(!fb || typeof fb !== 'object') return;
     const homeName = String(fb.homeName || fb.home_team_name || '').trim();
@@ -523,12 +728,15 @@ function buildUnifiedMatches(){
     if(!homeName || !awayName) return;
     if(homeName === '؟' || awayName === '؟') return;
 
-    map.set(k, {
+    const entry = {
       key: k,
       source: 'fb',
       manual: !!fb.manual,
       homeName: homeName,
       awayName: awayName,
+      homeNameAr: fb.homeNameAr || '',
+      awayNameAr: fb.awayNameAr || '',
+      leagueNameAr: fb.leagueNameAr || '',
       homeLogo: fb.homeLogo || fb.home_team_logo || '',
       awayLogo: fb.awayLogo || fb.away_team_logo || '',
       leagueName: fb.leagueName || fb.league_name || 'دوري',
@@ -537,6 +745,7 @@ function buildUnifiedMatches(){
       matchTime: fb.matchTime || fb.match_time || 0,
       homeScore: fb.homeScore ?? fb.homeTeamScore ?? '',
       awayScore: fb.awayScore ?? fb.awayTeamScore ?? '',
+      goals: fb.goals || null,
       order: fb.order ?? 9999,
       trending: fb.trending ?? null,
       visible: fb.visible !== false,
@@ -545,53 +754,82 @@ function buildUnifiedMatches(){
       apiServers: [],
       fbKey: k,
       _isFB: true
-    });
+    };
+    map.set(k, entry);
+
+    // فهرس للمطابقة الذكية
+    const timeBucket = Math.floor(Number(entry.matchTime || 0) / 3600) * 3600;
+    const normKey = `${normalizeTeamKey(homeName)}__${normalizeTeamKey(awayName)}__${timeBucket}`;
+    fbIndex.set(normKey, k);
   });
 
+  // 2) API — دمج ذكي مع Firebase (بدون تكرار!)
   (state.apiMatches || []).forEach(am => {
     const homeName = String(am.home_team_name || '').trim();
     const awayName = String(am.away_team_name || '').trim();
     if(!homeName || !awayName) return;
 
-    const k = matchKey(am);
-    if(map.has(k)){
-      const existing = map.get(k);
+    const apiKey = matchKey(am);
+    const timeBucket = Math.floor(Number(am.match_time || 0) / 3600) * 3600;
+    const normKey = `${normalizeTeamKey(homeName)}__${normalizeTeamKey(awayName)}__${timeBucket}`;
+
+    // ⭐ البحث عن مطابقة: (1) نفس المفتاح، (2) فهرس الفرق
+    let matchedFbKey = null;
+    if(map.has(apiKey)) matchedFbKey = apiKey;
+    else if(fbIndex.has(normKey)) matchedFbKey = fbIndex.get(normKey);
+
+    if(matchedFbKey){
+      const existing = map.get(matchedFbKey);
       existing.apiServers = Array.isArray(am.servers) ? am.servers : [];
+      existing.apiKey = apiKey;
       if(!existing.homeLogo && am.home_team_logo) existing.homeLogo = am.home_team_logo;
       if(!existing.awayLogo && am.away_team_logo) existing.awayLogo = am.away_team_logo;
-    } else {
-      map.set(k, {
-        key: k,
-        source: 'api',
-        manual: false,
-        homeName: homeName,
-        awayName: awayName,
-        homeLogo: am.home_team_logo || '',
-        awayLogo: am.away_team_logo || '',
-        leagueName: am.league_name || 'دوري',
-        leagueLogo: am.league_logo || '',
-        status: normalizeStatus(am.match_status),
-        matchTime: am.match_time || 0,
-        homeScore: am.homeTeamScore ?? '',
-        awayScore: am.awayTeamScore ?? '',
-        order: 9999,
-        trending: null,
-        visible: true,
-        customHeaderImage: '',
-        customHeaderText: '',
-        apiServers: Array.isArray(am.servers) ? am.servers : [],
-        fbKey: null,
-        _isAPI: true
-      });
+      // تحديث النتيجة من API إن لم تكن معدّلة يدوياً
+      if(!existing.manual){
+        if(existing.homeScore === '' && am.homeTeamScore !== undefined) existing.homeScore = am.homeTeamScore;
+        if(existing.awayScore === '' && am.awayTeamScore !== undefined) existing.awayScore = am.awayTeamScore;
+      }
+      // أهداف
+      if(am.goals || am.scorers || am.events){
+        existing.goals = existing.goals || am.goals || am.scorers || am.events;
+      }
+      return;
     }
+
+    // غير موجود → أضفه كـ API
+    map.set(apiKey, {
+      key: apiKey,
+      source: 'api',
+      manual: false,
+      homeName: homeName,
+      awayName: awayName,
+      homeNameAr: '',
+      awayNameAr: '',
+      leagueNameAr: '',
+      homeLogo: am.home_team_logo || '',
+      awayLogo: am.away_team_logo || '',
+      leagueName: am.league_name || 'دوري',
+      leagueLogo: am.league_logo || '',
+      status: normalizeStatus(am.match_status),
+      matchTime: am.match_time || 0,
+      homeScore: am.homeTeamScore ?? '',
+      awayScore: am.awayTeamScore ?? '',
+      goals: am.goals || am.scorers || am.events || null,
+      order: 9999,
+      trending: null,
+      visible: true,
+      customHeaderImage: '',
+      customHeaderText: '',
+      apiServers: Array.isArray(am.servers) ? am.servers : [],
+      fbKey: null,
+      _isAPI: true
+    });
   });
 
   return Array.from(map.values()).sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 }
 
-/* =====================================================================
-   API Fetch
-   ===================================================================== */
+/* ==================== API Fetch ==================== */
 async function fetchAllFromAPI(){
   if(state.isLoadingApi) return;
   state.isLoadingApi = true;
@@ -620,6 +858,22 @@ async function fetchAllFromAPI(){
         const params = new URLSearchParams();
         params.set('page', p);
         params.set('status', 'vs');
+        const res = await fetch(`${API_CONFIG.URL}/matches?${params}`, { headers: API_HEADERS });
+        if(!res.ok) break;
+        const data = await res.json();
+        const list = Array.isArray(data.matches) ? data.matches : [];
+        if(!list.length) break;
+        allMatches.push(...list);
+        if(!data.pagination?.hasNext) break;
+      } catch(e){ break; }
+    }
+
+    // المنتهية (لحفظ النتائج والأهداف)
+    for(let p = 1; p <= 2; p++){
+      try {
+        const params = new URLSearchParams();
+        params.set('page', p);
+        params.set('status', 'ended');
         const res = await fetch(`${API_CONFIG.URL}/matches?${params}`, { headers: API_HEADERS });
         if(!res.ok) break;
         const data = await res.json();
@@ -672,48 +926,117 @@ async function loadApiLive(){
   }
 }
 
-/* =====================================================================
-   Sync to Firebase
-   ===================================================================== */
+/* ==================== ⭐ Sync to Firebase (مع منع التكرار) ==================== */
 async function syncAllToFirebase(){
   if(state.syncing) return;
   state.syncing = true;
   try {
     const updates = {};
-    let matchCount = 0, serverCount = 0;
+    let matchCount = 0, serverCount = 0, endedCount = 0;
+
+    // فهرس الفرق الموجودة في Firebase للمطابقة الذكية
+    const fbIndex = new Map();
+    Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
+      const h = fb.homeName || fb.home_team_name || '';
+      const a = fb.awayName || fb.away_team_name || '';
+      if(!h || !a) return;
+      const t = Math.floor(Number(fb.matchTime || fb.match_time || 0) / 3600) * 3600;
+      fbIndex.set(`${normalizeTeamKey(h)}__${normalizeTeamKey(a)}__${t}`, k);
+    });
 
     for(const am of state.apiMatches){
       const homeName = String(am.home_team_name || '').trim();
       const awayName = String(am.away_team_name || '').trim();
       if(!homeName || !awayName) continue;
 
-      const k = matchKey(am);
-      const existingMatch = state.fbMatches[k];
+      const apiKey = matchKey(am);
+      const timeBucket = Math.floor(Number(am.match_time || 0) / 3600) * 3600;
+      const normKey = `${normalizeTeamKey(homeName)}__${normalizeTeamKey(awayName)}__${timeBucket}`;
+      const status = normalizeStatus(am.match_status);
 
-      if(!existingMatch || !existingMatch.homeName){
-        updates[`matches/${k}`] = {
-          homeName,
-          awayName,
-          homeLogo: am.home_team_logo || '',
-          awayLogo: am.away_team_logo || '',
-          leagueName: am.league_name || 'دوري',
-          leagueLogo: am.league_logo || '',
-          status: normalizeStatus(am.match_status),
-          matchTime: am.match_time || 0,
-          homeScore: am.homeTeamScore ?? '',
-          awayScore: am.awayTeamScore ?? '',
-          order: existingMatch?.order ?? 9999,
-          trending: existingMatch?.trending ?? null,
-          visible: existingMatch?.visible !== false,
-          manual: false,
-          fromApi: true
-        };
-        matchCount++;
+      // ⭐ البحث عن مطابقة
+      let targetKey = null;
+      if(state.fbMatches[apiKey]) targetKey = apiKey;
+      else if(fbIndex.has(normKey)) targetKey = fbIndex.get(normKey);
+
+      // ⭐ لو المباراة منتهية → احفظ النتيجة والأهداف
+      if(status === 'ended'){
+        if(targetKey){
+          const fb = state.fbMatches[targetKey];
+          if(fb.manual !== true){
+            // تحديث النتيجة إن تغيرت
+            const newHomeScore = am.homeTeamScore ?? fb.homeScore ?? '';
+            const newAwayScore = am.awayTeamScore ?? fb.awayScore ?? '';
+            if(fb.status !== 'ended' || fb.homeScore !== newHomeScore || fb.awayScore !== newAwayScore){
+              updates[`matches/${targetKey}/status`] = 'ended';
+              updates[`matches/${targetKey}/homeScore`] = newHomeScore;
+              updates[`matches/${targetKey}/awayScore`] = newAwayScore;
+              if(am.goals || am.scorers || am.events){
+                updates[`matches/${targetKey}/goals`] = am.goals || am.scorers || am.events;
+              }
+              updates[`matches/${targetKey}/endedAt`] = new Date().toISOString().slice(0,10);
+              endedCount++;
+            }
+          }
+        } else {
+          // حفظ المباراة المنتهية جديدة
+          updates[`matches/${apiKey}`] = {
+            homeName, awayName,
+            homeLogo: am.home_team_logo || '',
+            awayLogo: am.away_team_logo || '',
+            leagueName: am.league_name || 'دوري',
+            leagueLogo: am.league_logo || '',
+            status: 'ended',
+            matchTime: am.match_time || 0,
+            homeScore: am.homeTeamScore ?? '',
+            awayScore: am.awayTeamScore ?? '',
+            goals: am.goals || am.scorers || am.events || null,
+            order: 9999, trending: null, visible: true, manual: false,
+            fromApi: true,
+            endedAt: new Date().toISOString().slice(0,10)
+          };
+          matchCount++;
+          endedCount++;
+        }
+      } else {
+        // مباراة جارية/قادمة
+        if(!targetKey){
+          updates[`matches/${apiKey}`] = {
+            homeName, awayName,
+            homeLogo: am.home_team_logo || '',
+            awayLogo: am.away_team_logo || '',
+            leagueName: am.league_name || 'دوري',
+            leagueLogo: am.league_logo || '',
+            status,
+            matchTime: am.match_time || 0,
+            homeScore: am.homeTeamScore ?? '',
+            awayScore: am.awayTeamScore ?? '',
+            order: 9999, trending: null, visible: true, manual: false, fromApi: true
+          };
+          matchCount++;
+        } else {
+          // تحديث النتيجة إن لم تكن يدوية
+          const fb = state.fbMatches[targetKey];
+          if(fb && fb.manual !== true){
+            const newHS = am.homeTeamScore ?? fb.homeScore ?? '';
+            const newAS = am.awayTeamScore ?? fb.awayScore ?? '';
+            if(newHS !== fb.homeScore || newAS !== fb.awayScore){
+              updates[`matches/${targetKey}/homeScore`] = newHS;
+              updates[`matches/${targetKey}/awayScore`] = newAS;
+            }
+            // تحديث الحالة إن اختلفت (مثلاً أصبحت منتهية)
+            if(fb.status !== status){
+              updates[`matches/${targetKey}/status`] = status;
+            }
+          }
+        }
       }
 
+      // حفظ السيرفرات
       const apiServers = Array.isArray(am.servers) ? am.servers : [];
+      const serverTargetKey = targetKey || apiKey;
       if(apiServers.length){
-        const existing = state.fbServers[k] || {};
+        const existing = state.fbServers[serverTargetKey] || {};
         const urlToExisting = {};
         Object.entries(existing).forEach(([sid, s]) => {
           if(s && s.url) urlToExisting[s.url] = sid;
@@ -723,7 +1046,7 @@ async function syncAllToFirebase(){
           if(!url) return;
           if(urlToExisting[url]) return;
           const sid = 'api_' + btoa(encodeURIComponent(url)).replace(/[^a-zA-Z0-9]/g,'').slice(0, 24);
-          updates[`servers/${k}/${sid}`] = {
+          updates[`servers/${serverTargetKey}/${sid}`] = {
             name    : s.name || `Server ${idx + 1}`,
             url,
             type    : (s.type || 'direct').toLowerCase(),
@@ -739,7 +1062,7 @@ async function syncAllToFirebase(){
 
     if(Object.keys(updates).length){
       await update(ref(db), updates);
-      console.log(`💾 حفظ ${matchCount} مباراة + ${serverCount} سيرفر`);
+      console.log(`💾 ${matchCount} مباراة جديدة + ${serverCount} سيرفر + ${endedCount} منتهية`);
     }
   } catch(e){
     console.error('sync error', e);
@@ -748,9 +1071,7 @@ async function syncAllToFirebase(){
   }
 }
 
-/* =====================================================================
-   Firebase Listeners
-   ===================================================================== */
+/* ==================== Firebase Listeners ==================== */
 function startFirebaseListeners(){
   if(state.listenersStarted) return;
   state.listenersStarted = true;
@@ -769,20 +1090,22 @@ function startFirebaseListeners(){
     state.fbMatches = snap.val() || {};
     refreshMatchList(); refreshTrendingList(); refreshTrendingPicker(); updateStats();
   }, err => { console.error(err); });
+
+  onValue(ref(db, 'news'), snap => {
+    state.fbPosts = snap.val() || {};
+    refreshPostsList();
+    updateStats();
+  }, err => { console.error(err); });
 }
 
-/* =====================================================================
-   Auto Refresh (نفس المستخدم)
-   ===================================================================== */
+/* ==================== Auto Refresh ==================== */
 function startAutoRefresh(){
-  // تحديث API كل 30 ثانية
   const timer1 = setInterval(() => {
     if(document.hidden) return;
     fetchAllFromAPI();
   }, 30 * 1000);
   state.autoRefreshTimers.push(timer1);
 
-  // تحديث الحالات من API كل 60 ثانية (يحافظ على تعديلات الأدمن)
   const timer2 = setInterval(async () => {
     if(document.hidden) return;
     try {
@@ -794,19 +1117,21 @@ function startAutoRefresh(){
       const data = await res.json();
       const liveList = Array.isArray(data.matches) ? data.matches : [];
 
-      // تحديث حالات المباريات الموجودة فقط (بدون إضافة جديدة)
       const updates = {};
       let updated = 0;
       for(const am of liveList){
         const k = matchKey(am);
         const fb = state.fbMatches[k];
-        if(fb && fb.homeName){
+        if(fb && fb.homeName && fb.manual !== true){
           const newStatus = normalizeStatus(am.match_status);
-          if(fb.status !== newStatus && fb.manual !== true){
+          const newHS = am.homeTeamScore ?? fb.homeScore ?? '';
+          const newAS = am.awayTeamScore ?? fb.awayScore ?? '';
+          if(fb.status !== newStatus || fb.homeScore !== newHS || fb.awayScore !== newAS){
             updates[`matches/${k}/status`] = newStatus;
-            if(am.homeTeamScore !== undefined){
-              updates[`matches/${k}/homeScore`] = am.homeTeamScore ?? '';
-              updates[`matches/${k}/awayScore`] = am.awayTeamScore ?? '';
+            updates[`matches/${k}/homeScore`] = newHS;
+            updates[`matches/${k}/awayScore`] = newAS;
+            if(newStatus === 'ended'){
+              updates[`matches/${k}/endedAt`] = new Date().toISOString().slice(0,10);
             }
             updated++;
           }
@@ -814,13 +1139,13 @@ function startAutoRefresh(){
       }
       if(Object.keys(updates).length){
         await update(ref(db), updates);
-        console.log(`🔄 تحديث حالة ${updated} مباراة`);
+        console.log(`🔄 تحديث ${updated} مباراة`);
       }
     } catch(e){ /* ignore */ }
   }, 60 * 1000);
   state.autoRefreshTimers.push(timer2);
 
-  console.log('🔄 Auto-refresh started (API: 30s, status: 60s)');
+  console.log('🔄 Auto-refresh started');
 }
 
 function stopAutoRefresh(){
@@ -828,15 +1153,14 @@ function stopAutoRefresh(){
   state.autoRefreshTimers = [];
 }
 
-/* =====================================================================
-   Stats
-   ===================================================================== */
+/* ==================== Stats ==================== */
 function updateStats(){
   const matches = buildUnifiedMatches();
   const liveCnt = matches.filter(m => isLive(m)).length;
   const upCnt = matches.filter(m => isUpcoming(m)).length;
   const endCnt = matches.filter(m => isEnded(m)).length;
   const trendingCnt = matches.filter(m => m.trending != null).length;
+  const postsCnt = Object.keys(state.fbPosts || {}).length;
   let serverCount = 0, visibleCount = 0;
   Object.values(state.fbServers || {}).forEach(o => {
     Object.values(o || {}).forEach(s => {
@@ -850,17 +1174,13 @@ function updateStats(){
   $('statServers').textContent   = `${visibleCount} / ${serverCount}`;
   $('statMatches').textContent   = matches.length;
   $('statTrending').textContent  = trendingCnt;
+  $('statPosts').textContent     = postsCnt;
   const maintOn = state.fbSettings?.maintenance === true || state.fbSettings?.maintenance === 'true';
   $('statMaintenance').textContent = maintOn ? '🛠️ مفعّل' : '✅ متوقف';
   $('statMaintenance').style.color = maintOn ? 'var(--danger)' : 'var(--primary)';
-  const ad = state.fbSettings?.ad || {};
-  $('statAd').textContent = ad.active ? '📢 مفعّل' : '— متوقف';
-  $('statAd').style.color = ad.active ? 'var(--accent)' : 'var(--text-muted)';
 }
 
-/* =====================================================================
-   Match List Render
-   ===================================================================== */
+/* ==================== Match List Render ==================== */
 function refreshMatchList(){
   const c = $('matchListAdmin');
   if(!c) return;
@@ -930,7 +1250,11 @@ function bindMatchEvents(c){
     b.addEventListener('click', async () => {
       const key = b.dataset.setStatus;
       const newStatus = b.dataset.newStatus;
-      await saveMatchField(key, { status: newStatus });
+      const fields = { status: newStatus };
+      if(newStatus === 'ended'){
+        fields.endedAt = new Date().toISOString().slice(0,10);
+      }
+      await saveMatchField(key, fields);
       toast(`✅ → "${newStatus === 'live' ? 'مباشر' : newStatus === 'vs' ? 'قادمة' : 'منتهية'}"`);
     });
   });
@@ -946,10 +1270,12 @@ function bindMatchEvents(c){
       const status = card.querySelector('[data-edit="status"]').value;
       const customHeaderImage = card.querySelector('[data-edit="customHeaderImage"]').value.trim();
       const customHeaderText  = card.querySelector('[data-edit="customHeaderText"]').value.trim();
+      const homeScore = card.querySelector('[data-edit="homeScore"]').value.trim();
+      const awayScore = card.querySelector('[data-edit="awayScore"]').value.trim();
       if(!homeName || !awayName){ toast('⚠️ اسم الفريقين مطلوب', 'err'); return; }
       await saveMatchField(key, {
         homeName, awayName, homeLogo, awayLogo, leagueName, status,
-        customHeaderImage, customHeaderText
+        customHeaderImage, customHeaderText, homeScore, awayScore
       });
       toast('✅ تم الحفظ');
     });
@@ -1045,6 +1371,9 @@ function renderMatchCard(m){
   ` : `<div class="custom-header-preview"><div class="empty">لا يوجد نص/صورة</div></div>`;
 
   const statusText = live ? 'مباشر' : up ? 'قادمة' : ended ? 'منتهية' : m.status;
+  const homeAr = m.homeNameAr || translateToAr(m.homeName);
+  const awayAr = m.awayNameAr || translateToAr(m.awayName);
+  const leagueAr = m.leagueNameAr || translateToAr(m.leagueName);
 
   return `
     <div class="match-admin ${live ? 'live' : ''}" data-match-key="${escapeHtml(m.key)}">
@@ -1052,16 +1381,17 @@ function renderMatchCard(m){
         <div class="status-dot ${dotCls}"></div>
         <div class="match-admin-title">
           <div class="match-admin-teams">
-            ${escapeHtml(m.homeName)} <span style="color:var(--text-muted)">vs</span> ${escapeHtml(m.awayName)}
+            ${escapeHtml(homeAr)} <span style="color:var(--text-muted)">vs</span> ${escapeHtml(awayAr)}
             ${m.manual ? '<span style="color:var(--purple);font-size:.75rem"> • يدوية</span>' : ''}
             ${m.source === 'api' ? '<span style="color:var(--accent);font-size:.75rem"> • API</span>' : ''}
           </div>
           <div class="match-admin-meta">
-            ${escapeHtml(m.leagueName)}
+            ${escapeHtml(leagueAr)}
             ${m.matchTime ? ' • ' + formatTime(m.matchTime) : ''}
             • ${statusText}
             • السيرفرات: ${fbList.length}
             ${m.trending != null ? ' • 🔥#' + m.trending : ''}
+            ${ended && (m.homeScore !== '' || m.awayScore !== '') ? ` • ${m.homeScore}-${m.awayScore}` : ''}
           </div>
         </div>
         <div class="match-admin-order">
@@ -1085,8 +1415,8 @@ function renderMatchCard(m){
         </div>
 
         <div class="match-edit-grid">
-          <div class="form-field"><label>المضيف</label><input data-edit="homeName" value="${escapeHtml(m.homeName)}"></div>
-          <div class="form-field"><label>الضيف</label><input data-edit="awayName" value="${escapeHtml(m.awayName)}"></div>
+          <div class="form-field"><label>المضيف (EN)</label><input data-edit="homeName" value="${escapeHtml(m.homeName)}"></div>
+          <div class="form-field"><label>الضيف (EN)</label><input data-edit="awayName" value="${escapeHtml(m.awayName)}"></div>
           <div class="form-field"><label>شعار المضيف</label><input data-edit="homeLogo" value="${escapeHtml(m.homeLogo || '')}"></div>
           <div class="form-field"><label>شعار الضيف</label><input data-edit="awayLogo" value="${escapeHtml(m.awayLogo || '')}"></div>
           <div class="form-field"><label>الدوري</label><input data-edit="leagueName" value="${escapeHtml(m.leagueName)}"></div>
@@ -1098,6 +1428,8 @@ function renderMatchCard(m){
               <option value="ended" ${m.status === 'ended' ? 'selected' : ''}>منتهية</option>
             </select>
           </div>
+          <div class="form-field"><label>نتيجة المضيف</label><input data-edit="homeScore" value="${escapeHtml(String(m.homeScore ?? ''))}"></div>
+          <div class="form-field"><label>نتيجة الضيف</label><input data-edit="awayScore" value="${escapeHtml(String(m.awayScore ?? ''))}"></div>
           <div class="form-field"><label>صورة فوق البث</label><input data-edit="customHeaderImage" value="${escapeHtml(m.customHeaderImage || '')}"></div>
           <div class="form-field"><label>نص فوق البث</label><input data-edit="customHeaderText" value="${escapeHtml(m.customHeaderText || '')}"></div>
         </div>
@@ -1140,9 +1472,7 @@ function renderServerItem(matchKey, s){
   `;
 }
 
-/* =====================================================================
-   ⭐⭐⭐ Trending — مع بحث ذكي
-   ===================================================================== */
+/* ==================== Trending ==================== */
 function refreshTrendingPicker(){
   const sel = $('trendingMatchSelect');
   const cnt = $('trendingCount');
@@ -1156,14 +1486,15 @@ function refreshTrendingPicker(){
     return;
   }
 
-  // ⭐ فلترة بالبحث
   const q = (state.trendingSearch || '').trim().toLowerCase();
   let filtered = all;
   if(q){
     filtered = all.filter(m =>
       (m.homeName || '').toLowerCase().includes(q) ||
       (m.awayName || '').toLowerCase().includes(q) ||
-      (m.leagueName || '').toLowerCase().includes(q)
+      (m.leagueName || '').toLowerCase().includes(q) ||
+      translateToAr(m.homeName).toLowerCase().includes(q) ||
+      translateToAr(m.awayName).toLowerCase().includes(q)
     );
   }
 
@@ -1176,7 +1507,10 @@ function refreshTrendingPicker(){
     const icon = isLive(m) ? '🔴' : isEnded(m) ? '✓' : '⏰';
     const time = m.matchTime ? ' • ' + formatTime(m.matchTime) : '';
     const inTrend = m.trending != null ? ` [في القائمة #${m.trending}]` : '';
-    return `<option value="${escapeHtml(m.key)}">${icon} ${escapeHtml(m.homeName)} vs ${escapeHtml(m.awayName)} — ${escapeHtml(m.leagueName)}${time}${inTrend}</option>`;
+    const hAr = translateToAr(m.homeName);
+    const aAr = translateToAr(m.awayName);
+    const lAr = translateToAr(m.leagueName);
+    return `<option value="${escapeHtml(m.key)}">${icon} ${escapeHtml(hAr)} vs ${escapeHtml(aAr)} — ${escapeHtml(lAr)}${time}${inTrend}</option>`;
   }).join('');
 
   sel.innerHTML = '<option value="">— اختر مباراة (' + filtered.length + ' نتيجة) —</option>' + options;
@@ -1194,12 +1528,15 @@ function refreshTrendingList(){
   }
   c.innerHTML = matches.map(m => {
     const statusLabel = isLive(m) ? '🔴 مباشر' : isEnded(m) ? '✓ منتهية' : '⏰ قادمة';
+    const hAr = translateToAr(m.homeName);
+    const aAr = translateToAr(m.awayName);
+    const lAr = translateToAr(m.leagueName);
     return `
       <div class="trending-item">
         <div class="num">${m.trending}</div>
         <div class="info">
-          <div class="teams">${escapeHtml(m.homeName)} vs ${escapeHtml(m.awayName)}</div>
-          <div class="meta">${escapeHtml(m.leagueName)} • ${statusLabel}</div>
+          <div class="teams">${escapeHtml(hAr)} vs ${escapeHtml(aAr)}</div>
+          <div class="meta">${escapeHtml(lAr)} • ${statusLabel}</div>
         </div>
         <button class="icon-btn" data-trend-up="${escapeHtml(m.key)}">⬆️</button>
         <button class="icon-btn" data-trend-down="${escapeHtml(m.key)}">⬇️</button>
@@ -1250,7 +1587,6 @@ async function moveTrending(key, dir){
   toast('✅ تم الترتيب');
 }
 
-// ⭐ بحث مباشر في قائمة الأكثر مشاهدة
 $('trendingSearch').addEventListener('input', (e) => {
   state.trendingSearch = e.target.value;
   refreshTrendingPicker();
@@ -1275,9 +1611,61 @@ $('refreshTrendingBtn').addEventListener('click', () => {
   toast('🔄 تم التحديث', 'info');
 });
 
-/* =====================================================================
-   Save Match Field
-   ===================================================================== */
+/* ==================== ⭐ زر ترجمة الكل للعربية ==================== */
+$('translateAllBtn').addEventListener('click', async () => {
+  if(!confirm('ترجمة جميع الفرق والدوريات إلى العربية في Firebase؟\n\nسيتم حفظ الترجمة في matches/{key} مباشرة.')) return;
+  try {
+    const updates = {};
+    let count = 0;
+
+    // 1) Firebase matches
+    Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
+      const homeAr = translateToAr(fb.homeName || fb.home_team_name || '');
+      const awayAr = translateToAr(fb.awayName || fb.away_team_name || '');
+      const leagueAr = translateToAr(fb.leagueName || fb.league_name || '');
+      if(homeAr && homeAr !== (fb.homeNameAr || '')){
+        updates[`matches/${k}/homeNameAr`] = homeAr;
+        count++;
+      }
+      if(awayAr && awayAr !== (fb.awayNameAr || '')){
+        updates[`matches/${k}/awayNameAr`] = awayAr;
+        count++;
+      }
+      if(leagueAr && leagueAr !== (fb.leagueNameAr || '')){
+        updates[`matches/${k}/leagueNameAr`] = leagueAr;
+        count++;
+      }
+    });
+
+    // 2) API matches غير الموجودة في Firebase → أضفها مترجمة
+    (state.apiMatches || []).forEach(am => {
+      const key = matchKey(am);
+      if(state.fbMatches[key]) return; // موجودة → تم تحديثها فوق
+      const homeAr = translateToAr(am.home_team_name || '');
+      const awayAr = translateToAr(am.away_team_name || '');
+      const leagueAr = translateToAr(am.league_name || '');
+      updates[`matches/${key}/homeName`] = am.home_team_name || '';
+      updates[`matches/${key}/awayName`] = am.away_team_name || '';
+      updates[`matches/${key}/homeNameAr`] = homeAr;
+      updates[`matches/${key}/awayNameAr`] = awayAr;
+      updates[`matches/${key}/leagueName`] = am.league_name || 'دوري';
+      updates[`matches/${key}/leagueNameAr`] = leagueAr;
+      count++;
+    });
+
+    if(Object.keys(updates).length){
+      await update(ref(db), updates);
+      toast(`✅ تمت ترجمة ${count} عنصر`, 'ok');
+    } else {
+      toast('✅ الكل مترجم مسبقاً', 'info');
+    }
+  } catch(e){
+    console.error(e);
+    toast('❌ فشل الترجمة: ' + e.message, 'err');
+  }
+});
+
+/* ==================== Save Match Field ==================== */
 async function saveMatchField(key, fields){
   const existing = state.fbMatches[key] || {};
   let base = { ...existing };
@@ -1324,11 +1712,15 @@ $('addManualMatchBtn').addEventListener('click', async () => {
   const key = 'manual_' + Date.now();
   const matchTime = Number($('newMatchTime').value) || Math.floor(Date.now()/1000);
   const order = Number($('newOrder').value) || 1;
+  const leagueName = $('newLeagueName').value.trim() || 'دوري';
   await set(ref(db, `matches/${key}`), {
     manual: true, homeName, awayName,
+    homeNameAr: translateToAr(homeName),
+    awayNameAr: translateToAr(awayName),
+    leagueNameAr: translateToAr(leagueName),
     homeLogo: $('newHomeLogo').value.trim(),
     awayLogo: $('newAwayLogo').value.trim(),
-    leagueName: $('newLeagueName').value.trim() || 'دوري',
+    leagueName,
     leagueLogo: '',
     status: $('newStatus').value, matchTime,
     homeScore: '', awayScore: '', order, trending: null, visible: true
@@ -1340,7 +1732,111 @@ $('addManualMatchBtn').addEventListener('click', async () => {
   toast('✅ تمت الإضافة');
 });
 
-/* Site / Ads / Maintenance */
+/* ==================== ⭐ المنشورات ==================== */
+function refreshPostsList(){
+  const c = $('postsList');
+  if(!c) return;
+  const posts = Object.entries(state.fbPosts || {}).map(([k, p]) => ({ key: k, ...p }))
+    .filter(p => p && typeof p === 'object')
+    .sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+
+  if(!posts.length){
+    c.innerHTML = '<div class="admin-empty">لا توجد منشورات. أضف منشوراً جديداً أعلاه.</div>';
+    return;
+  }
+
+  c.innerHTML = posts.map(p => {
+    const commentsCount = Array.isArray(p.comments) ? p.comments.length : 0;
+    return `
+      <div class="post-admin" data-post-key="${escapeHtml(p.key)}">
+        <div class="post-admin-head">
+          ${p.image ? `<img class="post-admin-preview" src="${escapeHtml(p.image)}" alt="" onerror="this.style.display='none'">` : '<div class="post-admin-preview" style="display:grid;place-items:center;font-size:1.5rem;color:var(--text-muted)">📰</div>'}
+          <div class="post-admin-info">
+            <div class="post-admin-author">${escapeHtml(p.author || 'KORA LIVE PRO')} • ${escapeHtml(p.time || 'الآن')}</div>
+            <div class="post-admin-text">${escapeHtml(p.text || '')}</div>
+            <div class="post-admin-meta">
+              💬 ${commentsCount} تعليق
+              ${p.likes != null ? ' • 👍 ' + p.likes : ' • 👍 تلقائي'}
+              • ترتيب #${p.order ?? 9999}
+            </div>
+          </div>
+          <div class="post-admin-actions">
+            <button class="icon-btn" data-edit-post="${escapeHtml(p.key)}">✏️</button>
+            <button class="icon-btn danger" data-del-post="${escapeHtml(p.key)}">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  c.querySelectorAll('[data-del-post]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const key = b.dataset.delPost;
+      if(!confirm('حذف المنشور نهائياً؟')) return;
+      await remove(ref(db, `news/${key}`));
+      toast('✅ تم الحذف');
+    });
+  });
+  c.querySelectorAll('[data-edit-post]').forEach(b => {
+    b.addEventListener('click', () => editPost(b.dataset.editPost));
+  });
+}
+
+async function editPost(key){
+  const snap = await get(ref(db, `news/${key}`));
+  const p = snap.val() || {};
+  const text = prompt('نص المنشور:', p.text || '');
+  if(text === null) return;
+  const image = prompt('رابط الصورة:', p.image || '');
+  if(image === null) return;
+  const order = prompt('الترتيب:', String(p.order ?? 1));
+  if(order === null) return;
+  await update(ref(db, `news/${key}`), {
+    text: text.trim(),
+    image: image.trim(),
+    order: Number(order) || 9999
+  });
+  toast('✅ تم التحديث');
+}
+
+$('addPostBtn').addEventListener('click', async () => {
+  const text = $('newPostText').value.trim();
+  if(!text){ toast('⚠️ نص المنشور مطلوب', 'err'); return; }
+
+  // تحويل التعليقات من سطر لكل تعليق بصيغة "الاسم|النص"
+  const commentsRaw = $('newPostComments').value.trim();
+  const comments = [];
+  if(commentsRaw){
+    commentsRaw.split('\n').forEach(line => {
+      const parts = line.split('|');
+      if(parts.length >= 2){
+        comments.push({
+          author: parts[0].trim() || 'مستخدم',
+          text: parts[1].trim()
+        });
+      }
+    });
+  }
+
+  const newRef = push(ref(db, 'news'));
+  await set(newRef, {
+    author: $('newPostAuthor').value.trim() || 'KORA LIVE PRO',
+    time: $('newPostTime').value.trim() || 'الآن',
+    text: text,
+    image: $('newPostImage').value.trim(),
+    order: Number($('newPostOrder').value) || 9999,
+    comments: comments.length ? comments : null,
+    createdAt: new Date().toISOString()
+  });
+
+  $('newPostText').value = '';
+  $('newPostImage').value = '';
+  $('newPostComments').value = '';
+  $('newPostOrder').value = '1';
+  toast('✅ تم نشر المنشور');
+});
+
+/* ==================== Site / Ads / Maintenance ==================== */
 function loadSiteLogoUI(){
   const url = state.fbSettings?.siteLogo || '';
   $('siteLogoInput').value = url;
@@ -1496,6 +1992,7 @@ $('loginPass').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(
 $('logoutBtn').addEventListener('click', doLogout);
 $('refreshBtn').addEventListener('click', () => {
   refreshMatchList(); refreshTrendingList(); refreshTrendingPicker();
+  refreshPostsList();
   loadMaintenanceUI(); loadAdUI(); loadSiteLogoUI(); updateStats();
   toast('✅ تم التحديث');
 });
@@ -1510,6 +2007,9 @@ document.querySelectorAll('.admin-tab').forEach(t => {
     if(t.dataset.admin === 'trending'){
       refreshTrendingList();
       refreshTrendingPicker();
+    }
+    if(t.dataset.admin === 'posts'){
+      refreshPostsList();
     }
   });
 });
