@@ -138,7 +138,8 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 
 .trending-picker{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px}
 .trending-picker label{display:block;font-size:.78rem;font-weight:800;color:var(--text-2);margin-bottom:6px}
-.trending-picker select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none}
+.trending-picker select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;cursor:pointer}
+.trending-picker select option{padding:10px;background:#111a28}
 .trending-list{display:flex;flex-direction:column;gap:8px}
 .trending-item{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:.2s}
 .trending-item:hover{border-color:var(--warn)}
@@ -225,9 +226,9 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 
     <div class="admin-section active" id="sec-matches">
       <div class="admin-card">
-        <h3>⚽ جميع المباريات (مباشرة + قادمة + منتهية + فارغة)</h3>
+        <h3>⚽ جميع المباريات (مباشرة + قادمة + منتهية)</h3>
         <p class="hint">
-          كل المباريات تظهر هنا. يمكنك تعديل الحالة (مباشر/قادمة/منتهية) يدوياً، وإضافة أي مباراة إلى "الأكثر مشاهدة" حتى لو لم تبدأ بعد.
+          كل المباريات تظهر هنا. يمكنك تعديل الحالة (مباشر/قادمة/منتهية) يدوياً.
         </p>
 
         <div class="toolbar">
@@ -238,7 +239,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
           <button class="filter-chip" data-filter="ended">✓ منتهية</button>
           <button class="filter-chip" data-filter="fb">💾 مخزّنة</button>
           <button class="filter-chip" data-filter="api">🌐 API</button>
-          <button class="filter-chip" data-filter="broken">⚠️ فارغة</button>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
@@ -278,16 +278,17 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
     <div class="admin-section" id="sec-trending">
       <div class="admin-card">
         <h3>🔥 إدارة "الأكثر مشاهدة"</h3>
-        <p class="hint">كل المباريات تظهر في القائمة — حتى "لم تبدأ بعد". اختر أي مباراة وحدد ترتيبها.</p>
+        <p class="hint">كل المباريات تظهر في القائمة — اختر أي مباراة وحدد ترتيبها.</p>
 
         <div class="trending-picker">
-          <label>➕ أضف مباراة إلى القائمة</label>
+          <label>➕ أضف مباراة إلى القائمة (<span id="trendingCount">0</span> مباراة متاحة)</label>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <select id="trendingMatchSelect" style="flex:1;min-width:240px">
               <option value="">— اختر مباراة —</option>
             </select>
             <input type="number" id="trendingOrderInput" min="1" placeholder="الترتيب (1=أعلى)" style="width:160px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-weight:700;font-size:.85rem;outline:none">
             <button class="btn btn-sm" id="addTrendingBtn">➕ إضافة</button>
+            <button class="btn ghost btn-sm" id="refreshTrendingBtn" title="إعادة تحميل القائمة">🔄</button>
           </div>
         </div>
 
@@ -398,7 +399,8 @@ const state = {
   matchSearch : '',
   matchFilter : 'all',
   expandedKeys: new Set(),
-  syncingServers: false
+  syncingServers: false,
+  fbLoaded    : false
 };
 
 const $ = id => document.getElementById(id);
@@ -425,15 +427,9 @@ function normalizeStatus(s){
   return 'vs';
 }
 
-function isLive(m){
-  return normalizeStatus(m.match_status || m.status) === 'live';
-}
-function isUpcoming(m){
-  return normalizeStatus(m.match_status || m.status) === 'vs';
-}
-function isEnded(m){
-  return normalizeStatus(m.match_status || m.status) === 'ended';
-}
+function isLive(m){ return normalizeStatus(m.match_status || m.status) === 'live'; }
+function isUpcoming(m){ return normalizeStatus(m.match_status || m.status) === 'vs'; }
+function isEnded(m){ return normalizeStatus(m.match_status || m.status) === 'ended'; }
 
 function isBroken(m){
   const h = String(m.homeName || '').trim();
@@ -452,6 +448,7 @@ function toast(msg, type='ok'){
     setTimeout(()=>el.remove(), 300);
   }, 2400);
 }
+
 function formatTime(ts){
   if(!ts) return '';
   const d = new Date(Number(ts) * 1000);
@@ -465,8 +462,8 @@ function formatTime(ts){
 function buildUnifiedMatches(){
   const map = new Map();
 
-  // 1) Firebase — نعرض كل شيء (حتى الفارغة)
   Object.entries(state.fbMatches || {}).forEach(([k, fb]) => {
+    if(!fb || typeof fb !== 'object') return;
     const homeName = fb.homeName || fb.home_team_name || '';
     const awayName = fb.awayName || fb.away_team_name || '';
 
@@ -496,7 +493,6 @@ function buildUnifiedMatches(){
     });
   });
 
-  // 2) API — نضيف كل المباريات (حتى بدون سيرفرات)
   (state.apiMatches || []).forEach(am => {
     const k = matchKey(am);
     const homeName = am.home_team_name || '';
@@ -536,7 +532,8 @@ function buildUnifiedMatches(){
     }
   });
 
-  return Array.from(map.values()).sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+  const arr = Array.from(map.values());
+  return arr.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
 }
 
 /* Load API */
@@ -611,21 +608,28 @@ async function syncAllApiServersToFirebase(){
 function startFirebaseListeners(){
   if(state.listenersStarted) return;
   state.listenersStarted = true;
+  console.log('🔌 Firebase listeners started');
 
   onValue(ref(db, 'settings'), snap => {
     state.fbSettings = snap.val() || {};
     loadMaintenanceUI(); loadAdUI(); loadSiteLogoUI(); updateStats();
-  }, err => { console.error(err); });
+  }, err => { console.error('settings error:', err); });
 
   onValue(ref(db, 'servers'), snap => {
     state.fbServers = snap.val() || {};
+    console.log('📺 Servers updated:', Object.keys(state.fbServers).length);
     refreshMatchList(); updateStats();
-  }, err => { console.error(err); });
+  }, err => { console.error('servers error:', err); });
 
   onValue(ref(db, 'matches'), snap => {
     state.fbMatches = snap.val() || {};
-    refreshMatchList(); refreshTrendingList(); refreshTrendingPicker(); updateStats();
-  }, err => { console.error(err); });
+    state.fbLoaded = true;
+    console.log('⚽ Matches updated:', Object.keys(state.fbMatches).length);
+    refreshMatchList();
+    refreshTrendingList();
+    refreshTrendingPicker();
+    updateStats();
+  }, err => { console.error('matches error:', err); });
 }
 
 /* Stats */
@@ -670,7 +674,6 @@ function refreshMatchList(){
       if(f === 'ended')  return isEnded(m);
       if(f === 'fb')     return m.source === 'fb';
       if(f === 'api')    return m.source === 'api';
-      if(f === 'broken') return isBroken(m);
       return true;
     });
   }
@@ -685,7 +688,7 @@ function refreshMatchList(){
   }
 
   if(!matches.length){
-    c.innerHTML = '<div class="admin-empty">لا توجد مباريات مطابقة. جرّب البحث أو جلب API.</div>';
+    c.innerHTML = '<div class="admin-empty">لا توجد مباريات مطابقة.</div>';
     return;
   }
 
@@ -720,16 +723,15 @@ function bindMatchEvents(c){
       const key = b.dataset.toggleVisible;
       const cur = b.dataset.cur === '1';
       await saveMatchField(key, { visible: !cur });
-      toast(!cur ? '👁️ المباراة ظاهرة' : '🙈 المباراة مخفية');
+      toast(!cur ? '👁️ ظاهرة' : '🙈 مخفية');
     });
   });
-  // ⭐⭐ زر تحويل سريع للحالة
   c.querySelectorAll('[data-set-status]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.setStatus;
       const newStatus = b.dataset.newStatus;
       await saveMatchField(key, { status: newStatus });
-      toast(`✅ تم تحويل الحالة إلى "${newStatus === 'live' ? 'مباشر' : newStatus === 'vs' ? 'قادمة' : 'منتهية'}"`);
+      toast(`✅ الحالة → "${newStatus === 'live' ? 'مباشر' : newStatus === 'vs' ? 'قادمة' : 'منتهية'}"`);
     });
   });
   c.querySelectorAll('[data-save-match]').forEach(b => {
@@ -749,16 +751,16 @@ function bindMatchEvents(c){
         homeName, awayName, homeLogo, awayLogo, leagueName, status,
         customHeaderImage, customHeaderText
       });
-      toast('✅ تم حفظ المباراة');
+      toast('✅ تم الحفظ');
     });
   });
   c.querySelectorAll('[data-del-match]').forEach(b => {
     b.addEventListener('click', async () => {
       const key = b.dataset.delMatch;
-      if(!confirm('حذف المباراة نهائياً؟ سيتم حذف سيرفراتها أيضاً.')) return;
+      if(!confirm('حذف المباراة نهائياً؟')) return;
       await remove(ref(db, `matches/${key}`));
       await remove(ref(db, `servers/${key}`));
-      toast('✅ تم حذف المباراة وسيرفراتها');
+      toast('✅ تم الحذف');
     });
   });
   c.querySelectorAll('[data-add-server]').forEach(b => {
@@ -772,11 +774,12 @@ function bindMatchEvents(c){
       const isEmbed = type.toLowerCase() === 'embed';
       const newRef = push(ref(db, `servers/${key}`));
       await set(newRef, {
-        name: name.trim(), url: url.trim(), type: isEmbed ? 'direct' : type.trim(),
+        name: name.trim(), url: url.trim(),
+        type: isEmbed ? 'direct' : type.trim(),
         embed: isEmbed,
         visible: true, featured: false, order: Date.now(), fromApi: false
       });
-      toast('✅ تمت إضافة السيرفر');
+      toast('✅ تمت الإضافة');
     });
   });
   c.querySelectorAll('[data-srv-visible]').forEach(b => {
@@ -784,7 +787,7 @@ function bindMatchEvents(c){
       const [key, sid] = b.dataset.srvVisible.split('|');
       const cur = b.dataset.cur === '1';
       await update(ref(db, `servers/${key}/${sid}`), { visible: !cur });
-      toast(!cur ? '👁️ السيرفر ظاهر' : '🙈 السيرفر مخفي');
+      toast(!cur ? '👁️ ظاهر' : '🙈 مخفي');
     });
   });
   c.querySelectorAll('[data-srv-featured]').forEach(b => {
@@ -797,7 +800,7 @@ function bindMatchEvents(c){
         updates[`servers/${key}/${id}/featured`] = (id === sid);
       });
       await update(ref(db), updates);
-      toast('⭐ تم تعيين السيرفر كأساسي');
+      toast('⭐ أساسي');
     });
   });
   c.querySelectorAll('[data-srv-up]').forEach(b => {
@@ -809,9 +812,9 @@ function bindMatchEvents(c){
   c.querySelectorAll('[data-del-server]').forEach(b => {
     b.addEventListener('click', async () => {
       const [key, sid] = b.dataset.delServer.split('|');
-      if(!confirm('حذف هذا السيرفر نهائياً؟')) return;
+      if(!confirm('حذف السيرفر نهائياً؟')) return;
       await remove(ref(db, `servers/${key}/${sid}`));
-      toast('✅ تم حذف السيرفر');
+      toast('✅ تم الحذف');
     });
   });
 }
@@ -834,7 +837,7 @@ function renderMatchCard(m){
 
   const serverItems = allServers.length
     ? allServers.map(s => renderServerItem(m.key, s)).join('')
-    : '<div class="admin-empty" style="padding:10px">لا توجد سيرفرات. اضغط "جلب API" أو أضف يدوياً.</div>';
+    : '<div class="admin-empty" style="padding:10px">لا توجد سيرفرات.</div>';
 
   const customPreview = (m.customHeaderImage || m.customHeaderText) ? `
     <div class="custom-header-preview">
@@ -854,32 +857,31 @@ function renderMatchCard(m){
             ${escapeHtml(m.homeName || '؟')} <span style="color:var(--text-muted)">vs</span> ${escapeHtml(m.awayName || '؟')}
             ${m.manual ? '<span style="color:var(--purple);font-size:.75rem"> • يدوية</span>' : ''}
             ${m.source === 'api' ? '<span style="color:var(--accent);font-size:.75rem"> • API</span>' : ''}
-            ${broken ? '<span style="color:var(--warn);font-size:.75rem"> • ⚠️ فارغة</span>' : ''}
+            ${broken ? '<span style="color:var(--warn);font-size:.75rem"> • ⚠️</span>' : ''}
           </div>
           <div class="match-admin-meta">
             ${escapeHtml(m.leagueName || 'دوري')}
             ${m.matchTime ? ' • ' + formatTime(m.matchTime) : ''}
-            • الحالة: ${statusText}
+            • ${statusText}
             • السيرفرات: ${allServers.length}
             ${m.trending != null ? ' • 🔥#' + m.trending : ''}
           </div>
         </div>
-        <div class="match-admin-order" title="ترتيب الظهور (1 = فوق)">
+        <div class="match-admin-order">
           <label>#</label>
           <input type="number" min="1" data-order-input="${escapeHtml(m.key)}" value="${m.order ?? 9999}">
         </div>
         <div class="match-admin-actions">
           <button class="icon-btn ${m.visible === false ? '' : 'active'}" data-toggle-visible="${escapeHtml(m.key)}" data-cur="${m.visible === false ? 0 : 1}">
-            ${m.visible === false ? '🙈 مخفي' : '👁️ ظاهر'}
+            ${m.visible === false ? '🙈' : '👁️'}
           </button>
           <button class="icon-btn danger" data-del-match="${escapeHtml(m.key)}">🗑️</button>
         </div>
       </div>
 
       <div class="match-admin-body">
-        <!-- ⭐⭐⭐ تحويل سريع للحالة -->
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:10px;background:rgba(79,195,247,.06);border-radius:10px;border:1px solid rgba(79,195,247,.2)">
-          <span style="font-size:.8rem;font-weight:800;color:var(--text-2);align-self:center">⚡ تحويل سريع:</span>
+          <span style="font-size:.8rem;font-weight:800;color:var(--text-2);align-self:center">⚡ تحويل:</span>
           <button class="btn btn-sm ${live ? '' : 'ghost'}" data-set-status="${escapeHtml(m.key)}" data-new-status="live">🔴 مباشر</button>
           <button class="btn btn-sm ${up ? '' : 'ghost'}" data-set-status="${escapeHtml(m.key)}" data-new-status="vs">⏰ قادمة</button>
           <button class="btn btn-sm ${ended ? '' : 'ghost'}" data-set-status="${escapeHtml(m.key)}" data-new-status="ended">✓ منتهية</button>
@@ -902,13 +904,13 @@ function renderMatchCard(m){
           <div class="form-field"><label>صورة فوق البث</label><input data-edit="customHeaderImage" value="${escapeHtml(m.customHeaderImage || '')}"></div>
           <div class="form-field"><label>نص فوق البث</label><input data-edit="customHeaderText" value="${escapeHtml(m.customHeaderText || '')}"></div>
         </div>
-        <button class="btn btn-sm" data-save-match="${escapeHtml(m.key)}">💾 حفظ التعديلات</button>
+        <button class="btn btn-sm" data-save-match="${escapeHtml(m.key)}">💾 حفظ</button>
         ${customPreview}
         <h4 style="margin:18px 0 8px;font-size:.9rem;color:var(--text-2);font-weight:900">
           📺 السيرفرات (${allServers.length})
         </h4>
         <div class="server-admin-list">${serverItems}</div>
-        <button class="btn btn-sm" data-add-server="${escapeHtml(m.key)}" style="margin-top:10px">➕ إضافة سيرفر يدوي</button>
+        <button class="btn btn-sm" data-add-server="${escapeHtml(m.key)}" style="margin-top:10px">➕ إضافة سيرفر</button>
       </div>
     </div>
   `;
@@ -919,10 +921,10 @@ function renderServerItem(matchKey, s){
   const featured = !!s.featured;
   const isEmbed = !!s.embed;
   const badges = `
-    ${featured ? '<span class="server-admin-badge featured">⭐ أساسي</span>' : ''}
-    ${!visible ? '<span class="server-admin-badge hidden">🙈 مخفي</span>' : ''}
-    ${isEmbed ? '<span class="server-admin-badge fb" style="background:rgba(79,195,247,.2);color:var(--accent)">🎬 Embed</span>' : ''}
-    <span class="server-admin-badge fb">Firebase</span>
+    ${featured ? '<span class="server-admin-badge featured">⭐</span>' : ''}
+    ${!visible ? '<span class="server-admin-badge hidden">🙈</span>' : ''}
+    ${isEmbed ? '<span class="server-admin-badge fb" style="background:rgba(79,195,247,.2);color:var(--accent)">🎬</span>' : ''}
+    <span class="server-admin-badge fb">FB</span>
   `;
   return `
     <div class="server-admin-item ${featured ? 'featured' : ''} ${!visible ? 'hidden-srv' : ''}">
@@ -932,9 +934,7 @@ function renderServerItem(matchKey, s){
       </div>
       <div class="server-admin-actions">
         <button class="icon-btn ${featured ? 'featured-active' : ''}" data-srv-featured="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}">⭐</button>
-        <button class="icon-btn ${visible ? 'active' : ''}" data-srv-visible="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" data-cur="${visible ? 1 : 0}">
-          ${visible ? '👁️' : '🙈'}
-        </button>
+        <button class="icon-btn ${visible ? 'active' : ''}" data-srv-visible="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}" data-cur="${visible ? 1 : 0}">${visible ? '👁️' : '🙈'}</button>
         <button class="icon-btn" data-srv-up="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}">⬆️</button>
         <button class="icon-btn" data-srv-down="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}">⬇️</button>
         <button class="icon-btn danger" data-del-server="${escapeHtml(matchKey)}|${escapeHtml(s.sid)}">🗑️</button>
@@ -943,26 +943,36 @@ function renderServerItem(matchKey, s){
   `;
 }
 
-/* Trending — كل المباريات (حتى التي لم تبدأ) */
+/* =====================================================================
+   ⭐⭐⭐ Trending Picker — كل المباريات
+   ===================================================================== */
 function refreshTrendingPicker(){
   const sel = $('trendingMatchSelect');
+  const cnt = $('trendingCount');
   if(!sel) return;
-  // ⭐ كل المباريات غير المضافة للقائمة — حتى الفارغة
-  const matches = buildUnifiedMatches().filter(m => m.trending == null);
-  if(!matches.length){
-    sel.innerHTML = '<option value="">— كل المباريات في القائمة —</option>';
+
+  const all = buildUnifiedMatches();
+
+  if(cnt) cnt.textContent = all.length;
+
+  if(!all.length){
+    sel.innerHTML = '<option value="">— لا توجد مباريات —</option>';
     return;
   }
-  sel.innerHTML = '<option value="">— اختر مباراة —</option>' +
-    matches.map(m => {
-      const home = m.homeName || '؟';
-      const away = m.awayName || '؟';
-      const league = m.leagueName || 'دوري';
-      const icon = isLive(m) ? '🔴' : isEnded(m) ? '✓' : '⏰';
-      const time = m.matchTime ? ' • ' + formatTime(m.matchTime) : '';
-      const brokenTag = isBroken(m) ? ' ⚠️' : '';
-      return `<option value="${escapeHtml(m.key)}">${icon} ${escapeHtml(home)} vs ${escapeHtml(away)} — ${escapeHtml(league)}${time}${brokenTag}</option>`;
-    }).join('');
+
+  // ⭐ نعرض كل المباريات — حتى المضافة للقائمة (مع علامة)
+  const options = all.map(m => {
+    const home = m.homeName || '؟';
+    const away = m.awayName || '؟';
+    const league = m.leagueName || 'دوري';
+    const icon = isLive(m) ? '🔴' : isEnded(m) ? '✓' : '⏰';
+    const time = m.matchTime ? ' • ' + formatTime(m.matchTime) : '';
+    const inTrend = m.trending != null ? ` [في القائمة #${m.trending}]` : '';
+    return `<option value="${escapeHtml(m.key)}">${icon} ${escapeHtml(home)} vs ${escapeHtml(away)} — ${escapeHtml(league)}${time}${inTrend}</option>`;
+  }).join('');
+
+  sel.innerHTML = '<option value="">— اختر مباراة ({{count}} متاحة) —</option>'.replace('{{count}}', all.length) + options;
+  console.log('✅ Trending picker options:', sel.options.length);
 }
 
 function refreshTrendingList(){
@@ -1009,7 +1019,7 @@ function refreshTrendingList(){
       const num = Number(v);
       if(!num || num < 1){ toast('⚠️ رقم غير صالح', 'err'); return; }
       await saveMatchField(key, { trending: num });
-      toast('✅ تم تحديث الترتيب');
+      toast('✅ تم التحديث');
     });
   });
   c.querySelectorAll('[data-trend-remove]').forEach(b => {
@@ -1033,7 +1043,7 @@ async function moveTrending(key, dir){
   const a = matches[idx], b = matches[swapIdx];
   await saveMatchField(a.key, { trending: b.trending });
   await saveMatchField(b.key, { trending: a.trending });
-  toast('✅ تم إعادة الترتيب');
+  toast('✅ تم الترتيب');
 }
 
 $('addTrendingBtn').addEventListener('click', async () => {
@@ -1043,10 +1053,23 @@ $('addTrendingBtn').addEventListener('click', async () => {
   if(!orderVal){ toast('⚠️ أدخل رقم الترتيب', 'err'); return; }
   const num = Number(orderVal);
   if(!num || num < 1){ toast('⚠️ رقم غير صالح', 'err'); return; }
+
+  // تحقق: موجود بالفعل؟
+  const existing = state.fbMatches[key];
+  if(existing && existing.trending != null){
+    if(!confirm(`موجودة بالفعل بترتيب #${existing.trending}. تغيير إلى #${num}؟`)) return;
+  }
+
   await saveMatchField(key, { trending: num });
   $('trendingMatchSelect').value = '';
   $('trendingOrderInput').value = '';
-  toast('🔥 تمت الإضافة إلى "الأكثر مشاهدة"');
+  toast(`🔥 تمت الإضافة بترتيب #${num}`);
+});
+
+$('refreshTrendingBtn').addEventListener('click', () => {
+  refreshTrendingPicker();
+  refreshTrendingList();
+  toast('🔄 تم تحديث القائمة', 'info');
 });
 
 /* Save Match Field */
@@ -1085,7 +1108,7 @@ async function moveServerOrder(pair, dir){
     [`servers/${matchKey}/${aId}/order`]: srvObj[bId].order || swapIdx,
     [`servers/${matchKey}/${bId}/order`]: srvObj[aId].order || idx
   });
-  toast('✅ تم إعادة الترتيب');
+  toast('✅ تم الترتيب');
 }
 
 /* Manual Match */
@@ -1109,10 +1132,10 @@ $('addManualMatchBtn').addEventListener('click', async () => {
   $('newHomeLogo').value = ''; $('newAwayLogo').value = '';
   $('newLeagueName').value = ''; $('newMatchTime').value = '';
   $('newOrder').value = '1';
-  toast('✅ تمت إضافة المباراة');
+  toast('✅ تمت الإضافة');
 });
 
-/* Site Logo / Ads / Maintenance */
+/* Site / Ads / Maintenance */
 function loadSiteLogoUI(){
   const url = state.fbSettings?.siteLogo || '';
   $('siteLogoInput').value = url;
@@ -1123,7 +1146,7 @@ function loadSiteLogoUI(){
 }
 $('saveSiteLogoBtn').addEventListener('click', async () => {
   await update(ref(db, 'settings'), { siteLogo: $('siteLogoInput').value.trim() });
-  toast('✅ تم حفظ شعار الموقع');
+  toast('✅ تم الحفظ');
 });
 
 function loadAdUI(){
@@ -1144,7 +1167,7 @@ $('saveAdBtn').addEventListener('click', async () => {
       active: $('adActive').value === 'true'
     }
   });
-  toast('✅ تم حفظ الإعلان');
+  toast('✅ تم الحفظ');
 });
 
 function loadMaintenanceUI(){
@@ -1158,7 +1181,7 @@ $('saveMaintenanceBtn').addEventListener('click', async () => {
     maintenance: enabled,
     maintenanceMsg: $('maintenanceMsg').value
   });
-  toast(enabled ? '🛠️ تم تفعيل الصيانة' : '✅ تم إيقاف الصيانة');
+  toast(enabled ? '🛠️ صيانة مفعّلة' : '✅ صيانة متوقفة');
 });
 
 /* API Buttons */
@@ -1167,11 +1190,11 @@ $('loadApiAllBtn').addEventListener('click', () => loadApiMatches(''));
 $('collapseAllBtn').addEventListener('click', () => {
   document.querySelectorAll('.match-admin').forEach(m => m.classList.remove('expanded'));
   state.expandedKeys.clear();
-  toast('📁 تم طي الكل', 'info');
+  toast('📁', 'info');
 });
 
 $('cleanupBtn').addEventListener('click', async () => {
-  if(!confirm('تنظيف:\n- حذف السيرفرات المرتبطة بمباريات محذوفة\n- حذف المباريات الفارغة\n\nمتابعة؟')) return;
+  if(!confirm('تنظيف:\n- حذف السيرفرات اليتيمة\n- حذف المباريات الفارغة\n\nمتابعة؟')) return;
   try {
     const updates = {};
     let removedServers = 0, removedMatches = 0;
@@ -1198,13 +1221,13 @@ $('cleanupBtn').addEventListener('click', async () => {
 
     if(Object.keys(updates).length){
       await update(ref(db), updates);
-      toast(`🧹 حذف ${removedServers} سيرفر + ${removedMatches} مباراة فارغة`, 'info');
+      toast(`🧹 ${removedServers} سيرفر + ${removedMatches} مباراة`, 'info');
     } else {
-      toast('✅ لا توجد بيانات يتيمة', 'info');
+      toast('✅ لا يوجد شيء', 'info');
     }
   } catch(e){
     console.error(e);
-    toast('❌ فشل التنظيف: ' + e.message, 'err');
+    toast('❌ ' + e.message, 'err');
   }
 });
 
