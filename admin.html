@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="theme-color" content="#0a0e17">
 <title>🔐 لوحة تحكم KORA LIVE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
   --radius:16px;--shadow-md:0 8px 28px rgba(0,0,0,.45);--shadow-lg:0 20px 60px rgba(0,0,0,.6);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg-0);color:var(--text);min-height:100vh;line-height:1.5;position:relative;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 80% 60% at 15% 0%,#0e2b3e 0%,transparent 50%),radial-gradient(ellipse 70% 50% at 85% 10%,#1a2440 0%,transparent 55%),radial-gradient(ellipse 90% 70% at 50% 100%,#0a1f2e 0%,transparent 60%),linear-gradient(180deg,var(--bg-0),var(--bg-1))}
 body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(0,230,118,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 40%,#000 20%,transparent 80%);pointer-events:none}
@@ -46,7 +46,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .admin-head-actions{display:flex;gap:8px;flex-wrap:wrap}
 
 .admin-tabs{display:flex;gap:6px;flex-wrap:wrap;background:rgba(17,26,40,.7);padding:6px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px}
-.admin-tab{padding:10px 18px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:800;font-size:.85rem;transition:.25s;display:flex;align-items:center;gap:7px}
+.admin-tab{padding:10px 18px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--text-muted);font-family:inherit;font-weight:800;font-size:.85rem;transition:.25s;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .admin-tab.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;box-shadow:0 6px 20px var(--primary-glow)}
 .admin-tab:not(.active):hover{color:var(--text);background:rgba(255,255,255,.06)}
 
@@ -61,12 +61,13 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .form-field{display:flex;flex-direction:column;gap:6px}
 .form-field label{font-size:.78rem;font-weight:800;color:var(--text-2)}
-.form-field input,.form-field textarea,.form-field select{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;transition:.2s}
+.form-field input,.form-field textarea,.form-field select{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;transition:.2s;width:100%}
 .form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
 .form-field textarea{resize:vertical;min-height:80px}
 
 .btn{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border:none;padding:11px 22px;border-radius:11px;font-family:inherit;font-weight:900;font-size:.88rem;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:7px;box-shadow:0 4px 18px var(--primary-glow);text-decoration:none}
 .btn:hover{transform:scale(1.03);box-shadow:0 8px 26px var(--primary-glow)}
+.btn:active{transform:scale(.98)}
 .btn.ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border);box-shadow:none}
 .btn.ghost:hover{border-color:var(--primary);color:var(--primary);transform:none}
 .btn.danger{background:linear-gradient(135deg,var(--danger),#c62828);color:#fff;box-shadow:0 4px 18px var(--danger-glow)}
@@ -78,9 +79,10 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .toolbar input[type="text"]{flex:1;min-width:200px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.85rem;font-weight:700;outline:none}
-.toolbar input[type="text"]:focus{border-color:var(--primary)}
-.filter-chip{padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-2);font-weight:800;font-size:.78rem;cursor:pointer;transition:.2s;font-family:inherit}
+.toolbar input[type="text"]:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
+.filter-chip{padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text-2);font-weight:800;font-size:.78rem;cursor:pointer;transition:.2s;font-family:inherit;white-space:nowrap}
 .filter-chip.active{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#04120a;border-color:var(--primary)}
+.filter-chip:hover:not(.active){border-color:var(--primary);color:var(--primary)}
 
 .match-admin{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.25s}
 .match-admin:hover{border-color:var(--primary)}
@@ -128,16 +130,21 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .icon-btn.danger:hover{border-color:var(--danger);color:var(--danger)}
 
 .stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
-.stat-mini{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.stat-mini{background:linear-gradient(145deg,var(--bg-card),var(--bg-card-2));border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:.25s}
+.stat-mini:hover{border-color:var(--primary);transform:translateY(-2px)}
 .stat-mini-label{font-size:.7rem;color:var(--text-muted);font-weight:700;margin-bottom:4px}
 .stat-mini-value{font-family:'Orbitron',sans-serif;font-size:1.35rem;font-weight:900;color:var(--primary)}
 
 .logo-preview{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.3);border:1px solid var(--border);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
 .logo-preview img{width:100%;height:100%;object-fit:contain;padding:6px}
 
-.trending-picker{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:14px}
-.trending-picker label{display:block;font-size:.78rem;font-weight:800;color:var(--text-2);margin-bottom:6px}
-.trending-picker select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;cursor:pointer}
+.trending-picker{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.trending-picker label{display:block;font-size:.78rem;font-weight:800;color:var(--text-2);margin-bottom:8px}
+.trending-picker .search-box{position:relative;margin-bottom:10px}
+.trending-picker .search-box input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px 10px 40px;color:var(--text);font-family:inherit;font-size:.85rem;font-weight:700;outline:none}
+.trending-picker .search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
+.trending-picker .search-box::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:1rem;pointer-events:none}
+.trending-picker select{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-size:.88rem;font-weight:700;outline:none;cursor:pointer;max-height:200px}
 .trending-picker select option{padding:10px;background:#111a28}
 .trending-list{display:flex;flex-direction:column;gap:8px}
 .trending-item{background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;transition:.2s}
@@ -147,6 +154,11 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .trending-item .teams{font-weight:900;font-size:.92rem;margin-bottom:3px}
 .trending-item .meta{font-size:.74rem;color:var(--text-muted);font-weight:700}
 
+.auto-refresh-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,230,118,.12);color:var(--primary);padding:5px 12px;border-radius:20px;font-size:.72rem;font-weight:800;border:1px solid rgba(0,230,118,.3)}
+.auto-refresh-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 1.5s infinite}
+.auto-refresh-badge.paused{background:rgba(122,140,163,.12);color:var(--text-muted);border-color:rgba(122,140,163,.3)}
+.auto-refresh-badge.paused::before{background:var(--text-muted);animation:none}
+
 #toastWrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{padding:12px 24px;border-radius:12px;font-weight:900;font-size:.88rem;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:'Cairo',sans-serif;animation:toastIn .3s ease;pointer-events:auto}
 .toast.ok{background:linear-gradient(135deg,#00e676,#00c853);color:#04120a}
@@ -154,12 +166,58 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
 .toast.info{background:linear-gradient(135deg,#4fc3f7,#00b8d4);color:#04120a}
 @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-@media (max-width:600px){
+/* Responsive - كمبيوتر + أندرويد + تابلت */
+@media (max-width:1024px){
+  .admin-shell{max-width:100%;padding:0 16px}
+}
+@media (max-width:768px){
   .admin-head{flex-direction:column;align-items:flex-start}
   .admin-title{font-size:1.15rem}
   .admin-tab{padding:9px 13px;font-size:.78rem}
   .admin-card{padding:16px}
   .match-admin-order input{width:42px}
+  .stat-mini{padding:12px 14px}
+  .stat-mini-value{font-size:1.1rem}
+  .toolbar input[type="text"]{min-width:140px}
+  .trending-picker{padding:10px}
+  .trending-picker .search-box input{padding:9px 12px 9px 36px;font-size:.8rem}
+  .btn{padding:9px 16px;font-size:.82rem}
+  .btn-sm{padding:6px 11px;font-size:.74rem}
+  .match-admin-head{padding:12px}
+  .match-admin-body{padding:12px}
+  .match-edit-grid{grid-template-columns:1fr}
+  .server-admin-item{padding:8px 10px}
+  .icon-btn{padding:5px 8px;font-size:.68rem}
+  .trending-item{padding:10px 12px}
+  .trending-item .num{width:32px;height:32px;font-size:.88rem}
+  .trending-item .teams{font-size:.85rem}
+}
+@media (max-width:480px){
+  .admin-shell{padding:0 12px}
+  .admin-title{font-size:1rem}
+  .admin-tab{padding:8px 11px;font-size:.72rem}
+  .admin-card{padding:14px}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .match-admin-order{display:none}
+  .match-admin-head{flex-direction:column;align-items:flex-start}
+  .match-admin-actions{width:100%;justify-content:flex-end}
+  .form-grid{grid-template-columns:1fr}
+  .trending-picker .search-box input{padding:8px 10px 8px 32px;font-size:.75rem}
+  .toolbar{gap:6px}
+  .toolbar input[type="text"]{font-size:.78rem}
+  .filter-chip{padding:6px 10px;font-size:.7rem}
+  .btn{padding:8px 14px;font-size:.78rem}
+  .btn-sm{padding:5px 10px;font-size:.7rem}
+}
+@media (max-width:380px){
+  .admin-title{font-size:.92rem}
+  .admin-subtitle{font-size:.65rem}
+  .stat-mini-value{font-size:.95rem}
+  .match-admin-teams{font-size:.85rem}
+  .match-admin-meta{font-size:.68rem}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
 </style>
 </head>
@@ -197,6 +255,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
         </div>
       </div>
       <div class="admin-head-actions">
+        <span class="auto-refresh-badge" id="autoRefreshBadge">🔄 تحديث تلقائي كل 30 ثانية</span>
         <a href="index.html" class="btn ghost btn-sm">🌐 الموقع</a>
         <button class="btn ghost btn-sm" id="refreshBtn">🔄 تحديث</button>
         <button class="btn ghost btn-sm" id="cleanupBtn">🧹 تنظيف</button>
@@ -229,7 +288,7 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
         <p class="hint">جلب تلقائي من API + Firebase. كل المباريات الصحيحة تظهر هنا.</p>
 
         <div class="toolbar">
-          <input type="text" id="matchSearch" placeholder="🔍 ابحث...">
+          <input type="text" id="matchSearch" placeholder="🔍 ابحث باسم فريق أو دوري...">
           <button class="filter-chip active" data-filter="all">الكل</button>
           <button class="filter-chip" data-filter="live">🔴 مباشر</button>
           <button class="filter-chip" data-filter="vs">⏰ قادمة</button>
@@ -275,15 +334,18 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;background-image:linear
     <div class="admin-section" id="sec-trending">
       <div class="admin-card">
         <h3>🔥 إدارة "الأكثر مشاهدة"</h3>
-        <p class="hint">كل المباريات الصحيحة تظهر في القائمة — اختر أي مباراة وحدد ترتيبها.</p>
+        <p class="hint">ابحث باسم الفريق ثم اختر المباراة — كل المباريات الصحيحة متاحة.</p>
 
         <div class="trending-picker">
           <label>➕ أضف مباراة (<span id="trendingCount">0</span> متاحة)</label>
+          <div class="search-box">
+            <input type="text" id="trendingSearch" placeholder="🔍 ابحث باسم الفريق أو الدوري...">
+          </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <select id="trendingMatchSelect" style="flex:1;min-width:240px">
+            <select id="trendingMatchSelect" style="flex:1;min-width:220px">
               <option value="">— اختر مباراة —</option>
             </select>
-            <input type="number" id="trendingOrderInput" min="1" placeholder="الترتيب" style="width:120px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-weight:700;font-size:.85rem;outline:none">
+            <input type="number" id="trendingOrderInput" min="1" placeholder="الترتيب" style="width:110px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:inherit;font-weight:700;font-size:.85rem;outline:none">
             <button class="btn btn-sm" id="addTrendingBtn">➕ إضافة</button>
             <button class="btn ghost btn-sm" id="refreshTrendingBtn">🔄</button>
           </div>
@@ -394,8 +456,11 @@ const state = {
   listenersStarted: false,
   matchSearch : '',
   matchFilter : 'all',
+  trendingSearch: '',
   expandedKeys: new Set(),
-  syncing      : false
+  syncing      : false,
+  autoRefreshTimers: [],
+  lastApiFetch: 0
 };
 
 const $ = id => document.getElementById(id);
@@ -446,7 +511,7 @@ function formatTime(ts){
 }
 
 /* =====================================================================
-   buildUnifiedMatches — يتجاهل الفارغة
+   buildUnifiedMatches
    ===================================================================== */
 function buildUnifiedMatches(){
   const map = new Map();
@@ -566,6 +631,7 @@ async function fetchAllFromAPI(){
     }
 
     state.apiMatches = allMatches;
+    state.lastApiFetch = Date.now();
     await syncAllToFirebase();
     refreshMatchList();
     refreshTrendingList();
@@ -591,6 +657,7 @@ async function loadApiLive(){
     if(!res.ok) throw new Error('API error ' + res.status);
     const data = await res.json();
     state.apiMatches = Array.isArray(data.matches) ? data.matches : [];
+    state.lastApiFetch = Date.now();
     await syncAllToFirebase();
     refreshMatchList();
     refreshTrendingList();
@@ -606,7 +673,7 @@ async function loadApiLive(){
 }
 
 /* =====================================================================
-   حفظ المباريات + السيرفرات في Firebase
+   Sync to Firebase
    ===================================================================== */
 async function syncAllToFirebase(){
   if(state.syncing) return;
@@ -702,6 +769,63 @@ function startFirebaseListeners(){
     state.fbMatches = snap.val() || {};
     refreshMatchList(); refreshTrendingList(); refreshTrendingPicker(); updateStats();
   }, err => { console.error(err); });
+}
+
+/* =====================================================================
+   Auto Refresh (نفس المستخدم)
+   ===================================================================== */
+function startAutoRefresh(){
+  // تحديث API كل 30 ثانية
+  const timer1 = setInterval(() => {
+    if(document.hidden) return;
+    fetchAllFromAPI();
+  }, 30 * 1000);
+  state.autoRefreshTimers.push(timer1);
+
+  // تحديث الحالات من API كل 60 ثانية (يحافظ على تعديلات الأدمن)
+  const timer2 = setInterval(async () => {
+    if(document.hidden) return;
+    try {
+      const params = new URLSearchParams();
+      params.set('page', 1);
+      params.set('status', 'live');
+      const res = await fetch(`${API_CONFIG.URL}/matches?${params}`, { headers: API_HEADERS });
+      if(!res.ok) return;
+      const data = await res.json();
+      const liveList = Array.isArray(data.matches) ? data.matches : [];
+
+      // تحديث حالات المباريات الموجودة فقط (بدون إضافة جديدة)
+      const updates = {};
+      let updated = 0;
+      for(const am of liveList){
+        const k = matchKey(am);
+        const fb = state.fbMatches[k];
+        if(fb && fb.homeName){
+          const newStatus = normalizeStatus(am.match_status);
+          if(fb.status !== newStatus && fb.manual !== true){
+            updates[`matches/${k}/status`] = newStatus;
+            if(am.homeTeamScore !== undefined){
+              updates[`matches/${k}/homeScore`] = am.homeTeamScore ?? '';
+              updates[`matches/${k}/awayScore`] = am.awayTeamScore ?? '';
+            }
+            updated++;
+          }
+        }
+      }
+      if(Object.keys(updates).length){
+        await update(ref(db), updates);
+        console.log(`🔄 تحديث حالة ${updated} مباراة`);
+      }
+    } catch(e){ /* ignore */ }
+  }, 60 * 1000);
+  state.autoRefreshTimers.push(timer2);
+
+  console.log('🔄 Auto-refresh started (API: 30s, status: 60s)');
+}
+
+function stopAutoRefresh(){
+  state.autoRefreshTimers.forEach(t => clearInterval(t));
+  state.autoRefreshTimers = [];
 }
 
 /* =====================================================================
@@ -1017,7 +1141,7 @@ function renderServerItem(matchKey, s){
 }
 
 /* =====================================================================
-   Trending
+   ⭐⭐⭐ Trending — مع بحث ذكي
    ===================================================================== */
 function refreshTrendingPicker(){
   const sel = $('trendingMatchSelect');
@@ -1032,14 +1156,30 @@ function refreshTrendingPicker(){
     return;
   }
 
-  const options = all.map(m => {
+  // ⭐ فلترة بالبحث
+  const q = (state.trendingSearch || '').trim().toLowerCase();
+  let filtered = all;
+  if(q){
+    filtered = all.filter(m =>
+      (m.homeName || '').toLowerCase().includes(q) ||
+      (m.awayName || '').toLowerCase().includes(q) ||
+      (m.leagueName || '').toLowerCase().includes(q)
+    );
+  }
+
+  if(!filtered.length){
+    sel.innerHTML = '<option value="">— لا توجد نتائج للبحث —</option>';
+    return;
+  }
+
+  const options = filtered.map(m => {
     const icon = isLive(m) ? '🔴' : isEnded(m) ? '✓' : '⏰';
     const time = m.matchTime ? ' • ' + formatTime(m.matchTime) : '';
     const inTrend = m.trending != null ? ` [في القائمة #${m.trending}]` : '';
     return `<option value="${escapeHtml(m.key)}">${icon} ${escapeHtml(m.homeName)} vs ${escapeHtml(m.awayName)} — ${escapeHtml(m.leagueName)}${time}${inTrend}</option>`;
   }).join('');
 
-  sel.innerHTML = '<option value="">— اختر مباراة —</option>' + options;
+  sel.innerHTML = '<option value="">— اختر مباراة (' + filtered.length + ' نتيجة) —</option>' + options;
 }
 
 function refreshTrendingList(){
@@ -1109,6 +1249,12 @@ async function moveTrending(key, dir){
   await saveMatchField(b.key, { trending: a.trending });
   toast('✅ تم الترتيب');
 }
+
+// ⭐ بحث مباشر في قائمة الأكثر مشاهدة
+$('trendingSearch').addEventListener('input', (e) => {
+  state.trendingSearch = e.target.value;
+  refreshTrendingPicker();
+});
 
 $('addTrendingBtn').addEventListener('click', async () => {
   const key = $('trendingMatchSelect').value;
@@ -1331,10 +1477,12 @@ function doLogin(){
   showLogin(false); showPanel(true);
   startFirebaseListeners();
   fetchAllFromAPI();
+  startAutoRefresh();
   toast('✅ مرحباً بك');
 }
 function doLogout(){
   if(!confirm('تسجيل الخروج؟')) return;
+  stopAutoRefresh();
   localStorage.removeItem(SESSION_KEY);
   state.authenticated = false;
   showPanel(false); showLogin(true);
@@ -1366,6 +1514,19 @@ document.querySelectorAll('.admin-tab').forEach(t => {
   });
 });
 
+/* Pause auto-refresh when hidden */
+document.addEventListener('visibilitychange', () => {
+  const badge = $('autoRefreshBadge');
+  if(!badge) return;
+  if(document.hidden){
+    badge.classList.add('paused');
+    badge.textContent = '⏸️ التحديث التلقائي متوقف';
+  } else {
+    badge.classList.remove('paused');
+    badge.textContent = '🔄 تحديث تلقائي كل 30 ثانية';
+  }
+});
+
 /* Init */
 (function init(){
   if(checkSession()){
@@ -1373,6 +1534,7 @@ document.querySelectorAll('.admin-tab').forEach(t => {
     showLogin(false); showPanel(true);
     startFirebaseListeners();
     fetchAllFromAPI();
+    startAutoRefresh();
   } else {
     showLogin(true); showPanel(false);
     $('loginUser').focus();
